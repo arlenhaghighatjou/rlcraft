@@ -6,11 +6,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.common.registry.GameRegistry;
-import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import pw.prok.realbench.WorkbenchRenderer;
 import pw.prok.realbench.WorkbenchTile;
 
 public class ASMHooks {
@@ -46,27 +41,12 @@ public class ASMHooks {
 
    }
 
-   public static void staticInit() {
-      GameRegistry.registerTileEntity(WorkbenchTile.class, "realbench:Workbench");
-      if (FMLLaunchHandler.side() == Side.CLIENT) {
-         ASMHooks.Client.init();
-      }
-
+   public static WorkbenchTile getTile(ContainerWorkbench container) {
+      return container.mRealBenchTile;
    }
-
-   public static native WorkbenchTile getTile(ContainerWorkbench var0);
 
    public static WorkbenchTile getTile(World world, BlockPos pos) {
       TileEntity tile = world.getTileEntity(pos);
       return tile instanceof WorkbenchTile ? (WorkbenchTile)tile : null;
-   }
-
-   static class Client {
-      Client() {
-      }
-
-      static void init() {
-         ClientRegistry.bindTileEntitySpecialRenderer(WorkbenchTile.class, new WorkbenchRenderer());
-      }
    }
 }

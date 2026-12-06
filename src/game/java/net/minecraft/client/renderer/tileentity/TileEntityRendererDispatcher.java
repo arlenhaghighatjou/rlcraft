@@ -71,6 +71,7 @@ public class TileEntityRendererDispatcher
         this.renderers.put(TileEntityStructure.class, new TileEntityStructureRenderer());
         this.renderers.put(TileEntityShulkerBox.class, new TileEntityShulkerBoxRenderer(new ModelShulker()));
         this.renderers.put(TileEntityBed.class, new TileEntityBedRenderer());
+        this.renderers.put(pw.prok.realbench.WorkbenchTile.class, new pw.prok.realbench.WorkbenchRenderer());
 
         for (TileEntitySpecialRenderer<?> tileentityspecialrenderer : this.renderers.values())
         {

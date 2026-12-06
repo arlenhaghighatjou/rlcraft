@@ -9,17 +9,20 @@ import net.minecraft.world.World;
 
 public class ContainerWorkbench extends Container
 {
-    public InventoryCrafting craftMatrix = new InventoryCrafting(this, 3, 3);
+    public InventoryCrafting craftMatrix;
     public InventoryCraftResult craftResult = new InventoryCraftResult();
-    private final World world;
-    private final BlockPos pos;
-    private final EntityPlayer player;
+    public final World world;
+    public final BlockPos pos;
+    public final EntityPlayer player;
+    public pw.prok.realbench.WorkbenchTile mRealBenchTile;
 
     public ContainerWorkbench(InventoryPlayer playerInventory, World worldIn, BlockPos posIn)
     {
         this.world = worldIn;
         this.pos = posIn;
         this.player = playerInventory.player;
+        this.mRealBenchTile = pw.prok.realbench.asm.ASMHooks.getTile(worldIn, posIn);
+        this.craftMatrix = new pw.prok.realbench.WorkbenchInventory(this, 3, 3);
         this.addSlotToContainer(new SlotCrafting(playerInventory.player, this.craftMatrix, this.craftResult, 0, 124, 35));
 
         for (int i = 0; i < 3; ++i)
@@ -42,6 +45,8 @@ public class ContainerWorkbench extends Container
         {
             this.addSlotToContainer(new Slot(playerInventory, l, 8 + l * 18, 142));
         }
+
+        this.slotChangedCraftingGrid(this.world, this.player, this.craftMatrix, this.craftResult);
     }
 
     public void onCraftMatrixChanged(IInventory inventoryIn)
@@ -52,11 +57,7 @@ public class ContainerWorkbench extends Container
     public void onContainerClosed(EntityPlayer playerIn)
     {
         super.onContainerClosed(playerIn);
-
-        if (!this.world.isRemote)
-        {
-            this.clearContainer(playerIn, this.world, this.craftMatrix);
-        }
+        this.craftMatrix.closeInventory(playerIn);
     }
 
     public boolean canInteractWith(EntityPlayer playerIn)

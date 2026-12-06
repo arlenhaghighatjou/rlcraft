@@ -9,6 +9,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.ContainerWorkbench;
 import net.minecraft.stats.StatList;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
@@ -17,12 +18,28 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IInteractionObject;
 import net.minecraft.world.World;
 
-public class BlockWorkbench extends Block
+public class BlockWorkbench extends Block implements ITileEntityProvider
 {
     protected BlockWorkbench()
     {
         super(Material.WOOD);
         this.setCreativeTab(CreativeTabs.DECORATIONS);
+    }
+
+    public TileEntity createNewTileEntity(World worldIn, int meta)
+    {
+        return pw.prok.realbench.asm.ASMHooks.createNewTileEntity();
+    }
+
+    public void breakBlock(World worldIn, BlockPos pos, IBlockState state)
+    {
+        pw.prok.realbench.asm.ASMHooks.breakBlock(worldIn, pos);
+        super.breakBlock(worldIn, pos, state);
+    }
+
+    public boolean isOpaqueCube(IBlockState state)
+    {
+        return false;
     }
 
     public boolean onBlockActivated(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ)

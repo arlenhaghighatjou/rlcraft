@@ -10,10 +10,10 @@ import net.minecraft.util.text.TextComponentTranslation;
 
 public class InventoryCrafting implements IInventory
 {
-    private final NonNullList<ItemStack> stackList;
+    public NonNullList<ItemStack> stackList;
     private final int inventoryWidth;
     private final int inventoryHeight;
-    private final Container eventHandler;
+    public final Container eventHandler;
 
     public InventoryCrafting(Container eventHandlerIn, int width, int height)
     {

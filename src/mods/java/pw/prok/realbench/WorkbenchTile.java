@@ -1,12 +1,12 @@
 package pw.prok.realbench;
 
+import com.arlenh7.eaglercraft.network.INetworkManager;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableList.Builder;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.NonNullList;
@@ -92,7 +92,7 @@ public class WorkbenchTile extends TileEntity {
    }
 
    @SideOnly(Side.CLIENT)
-   public void onDataPacket(NetworkManager net, SPacketUpdateTileEntity pkt) {
+   public void onDataPacket(INetworkManager net, SPacketUpdateTileEntity pkt) {
       this.handleUpdateTag(pkt.getNbtCompound());
    }
 

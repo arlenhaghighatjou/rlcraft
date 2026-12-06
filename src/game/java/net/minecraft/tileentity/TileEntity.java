@@ -538,5 +538,6 @@ public abstract class TileEntity implements net.minecraftforge.common.capabiliti
         register("command_block", TileEntityCommandBlock.class);
         register("shulker_box", TileEntityShulkerBox.class);
         register("bed", TileEntityBed.class);
+        register("realbench:Workbench", pw.prok.realbench.WorkbenchTile.class, pw.prok.realbench.WorkbenchTile::new);
     }
 }

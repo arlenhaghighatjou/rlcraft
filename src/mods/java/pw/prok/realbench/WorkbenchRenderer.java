@@ -3,6 +3,7 @@ package pw.prok.realbench;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Function;
+import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
@@ -31,7 +32,7 @@ public class WorkbenchRenderer extends TileEntitySpecialRenderer<WorkbenchTile> 
             });
             double playerAngle = (Math.atan2(xOffset + 0.5D, zOffset + 0.5D) + 3.9269908169872414D) % 6.283185307179586D;
             byte sector = (byte)((int)(playerAngle * 2.0D / 3.141592653589793D));
-            long time = System.currentTimeMillis();
+            long time = EagRuntime.steadyTimeMillis();
             if (state.sector != sector) {
                state.animating = true;
                state.animationAngleStart = state.currentAngle;
@@ -67,7 +68,7 @@ public class WorkbenchRenderer extends TileEntitySpecialRenderer<WorkbenchTile> 
             if (item instanceof ItemBlock) {
                block = ((ItemBlock)item).getBlock();
             } else if (item instanceof ItemBlockSpecial) {
-               block = ((ItemBlockSpecial)item).block;
+               block = ((ItemBlockSpecial)item).getBlock();
             } else {
                block = null;
             }
