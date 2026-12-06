@@ -50,7 +50,7 @@ public class FBPParticleFlame extends ParticleFlame {
       this.particleGravity = -0.05F;
       this.particleTexture = this.mc.getBlockRendererDispatcher().getBlockModelShapes().getTexture(Blocks.SNOW.getDefaultState());
       this.particleScale = (float)((double)this.particleScale * FBP.scaleMult * 2.5D);
-      this.particleMaxAge = FBP.random.nextInt(3, 5);
+      this.particleMaxAge = FBP.nextInt(3, 5);
       this.particleRed = 1.0F;
       this.particleGreen = 1.0F;
       this.particleBlue = 0.0F;
@@ -64,7 +64,7 @@ public class FBPParticleFlame extends ParticleFlame {
 
       this.particleAlpha = 1.0F;
       if (FBP.randomFadingSpeed) {
-         this.endMult *= FBP.random.nextDouble(0.9875D, 1.0D);
+         this.endMult *= FBP.nextDouble(0.9875D, 1.0D);
       }
 
       this.multipleParticleScaleBy(1.0F);

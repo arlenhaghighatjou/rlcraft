@@ -35,11 +35,7 @@ public class FBPParticleSnow extends ParticleDigging {
    public FBPParticleSnow(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn, IBlockState state) {
       super(worldIn, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, state);
 
-      try {
-         FBP.setSourcePos.invokeExact(this, new BlockPos(xCoordIn, yCoordIn, zCoordIn));
-      } catch (Throwable var16) {
-         var16.printStackTrace();
-      }
+      this.sourcePos = new BlockPos(xCoordIn, yCoordIn, zCoordIn);
 
       this.rot = new FBPVector3d();
       this.prevRot = new FBPVector3d();
@@ -50,15 +46,15 @@ public class FBPParticleSnow extends ParticleDigging {
       this.particleGravity = 1.0F;
       this.sourceState = state;
       this.mc = Minecraft.getMinecraft();
-      this.particleScale = (float)((double)this.particleScale * FBP.random.nextDouble(FBP.scaleMult - 0.25D, FBP.scaleMult + 0.25D));
-      this.particleMaxAge = (int)FBP.random.nextDouble(250.0D, 300.0D);
+      this.particleScale = (float)((double)this.particleScale * FBP.nextDouble(FBP.scaleMult - 0.25D, FBP.scaleMult + 0.25D));
+      this.particleMaxAge = (int)FBP.nextDouble(250.0D, 300.0D);
       this.particleRed = this.particleGreen = this.particleBlue = 1.0F;
       this.scaleAlpha = (double)this.particleScale * 0.75D;
       this.particleAlpha = 0.0F;
       this.particleScale = 0.0F;
       this.canCollide = true;
       if (FBP.randomFadingSpeed) {
-         this.endMult *= FBP.random.nextDouble(0.7D, 1.0D);
+         this.endMult *= FBP.nextDouble(0.7D, 1.0D);
       }
 
       this.multipleParticleScaleBy(1.0F);

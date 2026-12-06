@@ -1,10 +1,10 @@
 package com.TominoCZ.FBP.node;
 
-import io.netty.util.internal.ConcurrentSet;
+import java.util.HashSet;
 import net.minecraft.util.math.BlockPos;
 
 public class BlockPosNode {
-   ConcurrentSet<BlockPos> possible = new ConcurrentSet();
+   HashSet<BlockPos> possible = new HashSet<>();
    public boolean checked = false;
 
    public BlockPosNode() {

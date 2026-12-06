@@ -17,8 +17,8 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class ParticleDigging extends Particle
 {
-    private final IBlockState sourceState;
-    private BlockPos sourcePos;
+    public final IBlockState sourceState;
+    public BlockPos sourcePos;
 
     protected ParticleDigging(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn, IBlockState state)
     {

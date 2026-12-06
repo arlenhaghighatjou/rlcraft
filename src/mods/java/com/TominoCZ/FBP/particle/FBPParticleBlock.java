@@ -27,7 +27,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
-import org.lwjgl.opengl.GL11;
 
 public class FBPParticleBlock extends Particle {
    public BlockPos pos;
@@ -57,9 +56,9 @@ public class FBPParticleBlock extends Particle {
       this.pos = new BlockPos(posXIn, posYIn, posZIn);
       this.mc = Minecraft.getMinecraft();
       this.facing = this.mc.player.getHorizontalFacing();
-      this.lookingUp = MathHelper.wrapDegrees(this.mc.player.rotationPitch).floatValue() <= 0.0F;
-      this.prevHeight = this.height = this.startingHeight = (float)FBP.random.nextDouble(0.065D, 0.115D);
-      this.startingAngle = (float)FBP.random.nextDouble(0.03125D, 0.0635D);
+      this.lookingUp = MathHelper.wrapDegrees(this.mc.player.rotationPitch) <= 0.0F;
+      this.prevHeight = this.height = this.startingHeight = (float)FBP.nextDouble(0.065D, 0.115D);
+      this.startingAngle = (float)FBP.nextDouble(0.03125D, 0.0635D);
       this.prevRot = new FBPVector3d();
       this.rot = new FBPVector3d();
       switch(this.facing) {
@@ -242,7 +241,6 @@ public class FBPParticleBlock extends Particle {
             GlStateManager.pushMatrix();
             GlStateManager.enableCull();
             GlStateManager.enableColorMaterial();
-            GL11.glColorMaterial(1028, 5634);
             GlStateManager.translate(f5, f6, f7);
             GlStateManager.translate(tRot.x, tRot.y, tRot.z);
             GlStateManager.rotate((float)Math.toDegrees(smoothRot.x), 1.0F, 0.0F, 0.0F);

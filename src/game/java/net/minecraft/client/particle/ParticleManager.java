@@ -48,12 +48,12 @@ public class ParticleManager
     public IAcceleratedParticleEngine acceleratedParticleRenderer = null;
     private static final ResourceLocation PARTICLE_TEXTURES = new ResourceLocation("textures/particle/particles.png");
     protected World world;
-    public final List<Particle>[][] fxLayers = new List[4][];
-    private final Queue<ParticleEmitter> particleEmitters = new ArrayDeque<>();
+    public List<Particle>[][] fxLayers = new List[4][];
+    public Queue<ParticleEmitter> particleEmitters = new ArrayDeque<>();
     private final TextureManager renderer;
     private final EaglercraftRandom rand = new EaglercraftRandom();
-    private final Map<Integer, IParticleFactory> particleTypes = Maps.<Integer, IParticleFactory>newHashMap();
-    private final Queue<Particle> queue = new ArrayDeque<>();
+    public final Map<Integer, IParticleFactory> particleTypes = Maps.<Integer, IParticleFactory>newHashMap();
+    public Queue<Particle> queue = new ArrayDeque<>();
 
     public ParticleManager(World worldIn, TextureManager rendererIn)
     {

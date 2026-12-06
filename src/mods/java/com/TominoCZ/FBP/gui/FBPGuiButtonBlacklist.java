@@ -1,10 +1,9 @@
 package com.TominoCZ.FBP.gui;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import com.TominoCZ.FBP.FBP;
 import net.minecraft.client.Minecraft;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 
 public class FBPGuiButtonBlacklist extends FBPGuiButton {
    public boolean particle;
@@ -28,8 +27,8 @@ public class FBPGuiButtonBlacklist extends FBPGuiButton {
          mc.getTextureManager().bindTexture(FBP.FBP_WIDGETS);
          GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
          GlStateManager.enableBlend();
-         GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-         GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+         GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
+         GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
          this.drawTexturedModalRect(this.x, this.y, this.enabled ? (this.isInExceptions ? 60 : 0) : 120, 196, 60, 60);
          if (!this.enabled) {
             GlStateManager.color(0.25F, 0.25F, 0.25F);

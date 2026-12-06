@@ -1,13 +1,12 @@
 package com.TominoCZ.FBP.gui;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.handler.FBPConfigHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 import net.minecraft.util.math.MathHelper;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 
@@ -33,8 +32,8 @@ public class FBPGuiSlider extends GuiButton {
       GlStateManager.enableBlend();
       this.drawCenteredString(fontrenderer, this.displayString, this.x + this.width / 2, this.y + 6 - 9, fontrenderer.getColorCode('f'));
       mc.getTextureManager().bindTexture(FBP.FBP_WIDGETS);
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-      GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
+      GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
       this.drawTexturedModalRect(this.x, this.y, 0, 60 + i * 20, this.width / 2, this.height);
       this.drawTexturedModalRect(this.x + this.width / 2, this.y, 200 - this.width / 2, 60 + i * 20, this.width / 2, this.height);
       boolean tmpMouseDown = Mouse.isButtonDown(0);
@@ -53,8 +52,8 @@ public class FBPGuiSlider extends GuiButton {
          this.value = (double)MathHelper.clamp(MathHelper.abs((float)(val / (double)(this.width - 30))), 0.0F, 1.0F);
       }
 
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-      GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
+      GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
       this.drawTexturedModalRect((float)this.sliderPosX - 15.0F, (float)this.y, 0, 100 + j * 20, 15, this.height);
       this.drawTexturedModalRect((float)this.sliderPosX, (float)this.y, 185, 100 + j * 20, 15, this.height);
    }

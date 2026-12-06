@@ -23,10 +23,10 @@ public class FBPRenderUtil {
    public static void renderCubeShaded_S(WorldRenderer buf, Vec2f[] par, float f5, float f6, float f7, double scale, FBPVector3d rotVec, int j, int k, float r, float g, float b, float a, boolean cartoon) {
       Tessellator.getInstance().draw();
       Minecraft.getMinecraft().getRenderManager().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-      buf.begin(7, FBP.POSITION_TEX_COLOR_LMAP_NORMAL);
+      buf.begin(7, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
       Tessellator.getInstance().draw();
       Minecraft.getMinecraft().getRenderManager().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-      buf.begin(7, FBP.POSITION_TEX_COLOR_LMAP_NORMAL);
+      buf.begin(7, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
       GlStateManager.enableCull();
       RenderHelper.enableStandardItemLighting();
       buf.setTranslation((double)f5, (double)f6, (double)f7);
@@ -41,10 +41,10 @@ public class FBPRenderUtil {
    public static void renderCubeShaded_WH(WorldRenderer buf, Vec2f[] par, float f5, float f6, float f7, double width, double height, FBPVector3d rotVec, int j, int k, float r, float g, float b, float a, boolean cartoon) {
       Tessellator.getInstance().draw();
       Minecraft.getMinecraft().getRenderManager().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-      buf.begin(7, FBP.POSITION_TEX_COLOR_LMAP_NORMAL);
+      buf.begin(7, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
       Tessellator.getInstance().draw();
       Minecraft.getMinecraft().getRenderManager().renderEngine.bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-      buf.begin(7, FBP.POSITION_TEX_COLOR_LMAP_NORMAL);
+      buf.begin(7, DefaultVertexFormats.PARTICLE_POSITION_TEX_COLOR_LMAP);
       GlStateManager.enableCull();
       RenderHelper.enableStandardItemLighting();
       buf.setTranslation((double)f5, (double)f6, (double)f7);

@@ -42,17 +42,17 @@ public class FBPParticleSmokeNormal extends ParticleSmokeNormal {
       if (block == Blocks.FIRE) {
          this.particleScale *= 0.65F;
          this.particleGravity *= 0.25F;
-         this.motionX = FBP.random.nextDouble(-0.05D, 0.05D);
+         this.motionX = FBP.nextDouble(-0.05D, 0.05D);
          this.motionY = FBP.random.nextDouble() * 0.5D;
-         this.motionZ = FBP.random.nextDouble(-0.05D, 0.05D);
+         this.motionZ = FBP.nextDouble(-0.05D, 0.05D);
          this.motionY *= 0.3499999940395355D;
          this.scaleAlpha = (double)this.particleScale * 0.5D;
-         this.particleMaxAge = FBP.random.nextInt(7, 18);
+         this.particleMaxAge = FBP.nextInt(7, 18);
       } else if (block == Blocks.TORCH) {
          this.particleScale *= 0.45F;
-         this.motionX = FBP.random.nextDouble(-0.05D, 0.05D);
+         this.motionX = FBP.nextDouble(-0.05D, 0.05D);
          this.motionY = FBP.random.nextDouble() * 0.5D;
-         this.motionZ = FBP.random.nextDouble(-0.05D, 0.05D);
+         this.motionZ = FBP.nextDouble(-0.05D, 0.05D);
          this.motionX *= 0.925000011920929D;
          this.motionY = 0.004999999888241291D;
          this.motionZ *= 0.925000011920929D;
@@ -60,7 +60,7 @@ public class FBPParticleSmokeNormal extends ParticleSmokeNormal {
          this.particleGreen = 0.275F;
          this.particleBlue = 0.275F;
          this.scaleAlpha = (double)this.particleScale * 0.75D;
-         this.particleMaxAge = FBP.random.nextInt(5, 10);
+         this.particleMaxAge = FBP.nextInt(5, 10);
       } else {
          this.particleScale = scale;
          this.motionY *= 0.935D;
@@ -78,7 +78,7 @@ public class FBPParticleSmokeNormal extends ParticleSmokeNormal {
 
       this.particleAlpha = 1.0F;
       if (FBP.randomFadingSpeed) {
-         this.endMult = MathHelper.clamp(FBP.random.nextDouble(0.425D, 1.15D), 0.5432D, 1.0D);
+         this.endMult = MathHelper.clamp(FBP.nextDouble(0.425D, 1.15D), 0.5432D, 1.0D);
       }
 
       this.multipleParticleScaleBy(1.0F);

@@ -3,10 +3,9 @@ package com.TominoCZ.FBP.gui;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.handler.FBPConfigHandler;
 import com.TominoCZ.FBP.util.FBPMathUtil;
-import java.awt.Desktop;
-import java.awt.Dimension;
+import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import com.arlenh7.eaglercraft.awt.Dimension;
 import java.io.IOException;
-import java.net.URI;
 import java.util.Arrays;
 import javax.vecmath.Vector2d;
 import net.minecraft.client.gui.GuiButton;
@@ -69,11 +68,7 @@ public class FBPGuiMenuPage1 extends GuiScreen {
       default:
          break;
       case -4:
-         try {
-            Desktop.getDesktop().browse(new URI("https://github.com/TominoCZ/FancyBlockParticles/issues"));
-         } catch (Exception var4) {
-            ;
-         }
+         EagRuntime.openLink("https://github.com/TominoCZ/FancyBlockParticles/issues");
          break;
       case -3:
          this.mc.displayGuiScreen(new FBPGuiMenuPage2());

@@ -1,5 +1,6 @@
 package com.TominoCZ.FBP.handler;
 
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.model.FBPModelHelper;
 import com.TominoCZ.FBP.node.BlockNode;
@@ -7,7 +8,7 @@ import com.TominoCZ.FBP.node.BlockPosNode;
 import com.TominoCZ.FBP.particle.FBPParticleBlock;
 import com.TominoCZ.FBP.particle.FBPParticleManager;
 import com.TominoCZ.FBP.renderer.FBPWeatherRenderer;
-import io.netty.util.internal.ConcurrentSet;
+import java.util.HashSet;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
 import net.minecraft.block.BlockFalling;
@@ -35,7 +36,6 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBloc
 import net.minecraftforge.event.world.BlockEvent.PlaceEvent;
 import net.minecraftforge.event.world.WorldEvent.Load;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent.ClientTickEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -111,12 +111,19 @@ public class FBPEventHandler {
 
       }
    };
-   ConcurrentSet<BlockPosNode> list = new ConcurrentSet();
+   HashSet<BlockPosNode> list = new HashSet<>();
 
    public FBPEventHandler() {
    }
 
-   @SubscribeEvent
+   public void register(EventBus bus) {
+      bus.register(RightClickBlock.class, this::onInteractionEvent);
+      bus.register(ClientTickEvent.class, this::onTick);
+      bus.register(Load.class, this::onWorldLoadEvent);
+      bus.register(EntityJoinWorldEvent.class, EventPriority.LOWEST, false, this::onEntityJoinWorldEvent);
+      bus.register(PlaceEvent.class, this::onPlayerPlaceBlockEvent);
+   }
+
    public void onInteractionEvent(RightClickBlock e) {
       if (e.getHitVec() != null && e.getItemStack() != null && e.getWorld().isRemote && e.getItemStack().getItem() instanceof ItemBlock) {
          BlockPos pos = e.getPos();
@@ -218,7 +225,6 @@ public class FBPEventHandler {
       }
    }
 
-   @SubscribeEvent
    public void onTick(ClientTickEvent e) {
       if (!this.mc.isGamePaused() && this.mc.world != null && this.mc.world.provider.getWeatherRenderer() == FBP.fancyWeatherRenderer && FBP.enabled) {
          ((FBPWeatherRenderer)FBP.fancyWeatherRenderer).onUpdate();
@@ -227,7 +233,6 @@ public class FBPEventHandler {
    }
 
    @SideOnly(Side.CLIENT)
-   @SubscribeEvent
    public void onWorldLoadEvent(Load e) {
       FBPConfigHandler.init();
       e.getWorld().addEventListener(this.listener);
@@ -235,9 +240,6 @@ public class FBPEventHandler {
    }
 
    @SideOnly(Side.CLIENT)
-   @SubscribeEvent(
-      priority = EventPriority.LOWEST
-   )
    public void onEntityJoinWorldEvent(EntityJoinWorldEvent e) {
       if (e.getEntity() == this.mc.player) {
          FBP.fancyEffectRenderer = new FBPParticleManager(e.getWorld(), this.mc.renderEngine, new Factory());
@@ -262,7 +264,6 @@ public class FBPEventHandler {
    }
 
    @SideOnly(Side.CLIENT)
-   @SubscribeEvent
    public void onPlayerPlaceBlockEvent(PlaceEvent e) {
       IBlockState bs = e.getPlacedBlock();
       Block placed = bs.getBlock();

@@ -1,26 +1,11 @@
 package com.TominoCZ.FBP.util;
 
-import java.util.HashMap;
+import net.minecraft.block.material.Material;
 
 public class FBPObfUtil {
-   private static HashMap<String, String> map = new HashMap();
+   public static final String[] NAMES = new String[]{"air", "grass", "ground", "wood", "rock", "iron", "anvil", "water", "lava", "leaves", "plants", "vine", "sponge", "cloth", "fire", "sand", "circuits", "carpet", "glass", "redstone_light", "tnt", "coral", "ice", "packed_ice", "snow", "crafted_snow", "cactus", "clay", "gourd", "dragon_egg", "portal", "cake", "web", "piston", "barrier", "structure_void"};
+   public static final Material[] MATERIALS = new Material[]{Material.AIR, Material.GRASS, Material.GROUND, Material.WOOD, Material.ROCK, Material.IRON, Material.ANVIL, Material.WATER, Material.LAVA, Material.LEAVES, Material.PLANTS, Material.VINE, Material.SPONGE, Material.CLOTH, Material.FIRE, Material.SAND, Material.CIRCUITS, Material.CARPET, Material.GLASS, Material.REDSTONE_LIGHT, Material.TNT, Material.CORAL, Material.ICE, Material.PACKED_ICE, Material.SNOW, Material.CRAFTED_SNOW, Material.CACTUS, Material.CLAY, Material.GOURD, Material.DRAGON_EGG, Material.PORTAL, Material.CAKE, Material.WEB, Material.PISTON, Material.BARRIER, Material.STRUCTURE_VOID};
 
    public FBPObfUtil() {
-   }
-
-   public static String translateObfMaterialName(String fieldName) {
-      return !map.containsKey(fieldName) ? fieldName : (String)map.get(fieldName);
-   }
-
-   static {
-      String obfNames = "AIR,GRASS,GROUND,WOOD,ROCK,IRON,ANVIL,WATER,LAVA,LEAVES,PLANTS,VINE,SPONGE,CLOTH,FIRE,SAND,CIRCUITS,CARPET,GLASS,REDSTONE_LIGHT,TNT,CORAL,ICE,PACKED_ICE,SNOW,CRAFTED_SNOW,CACTUS,CLAY,GOURD,DRAGON_EGG,PORTAL,CAKE,WEB,PISTON,BARRIER,STRUCTURE_VOID";
-      String deobfNames = "AIR,GRASS,GROUND,WOOD,ROCK,IRON,ANVIL,WATER,LAVA,LEAVES,PLANTS,VINE,SPONGE,CLOTH,FIRE,SAND,CIRCUITS,CARPET,GLASS,REDSTONE_LIGHT,TNT,CORAL,ICE,PACKED_ICE,SNOW,CRAFTED_SNOW,CACTUS,CLAY,GOURD,DRAGON_EGG,PORTAL,CAKE,WEB,PISTON,BARRIER,STRUCTURE_VOID";
-      String[] obf = obfNames.split(",");
-      String[] deobf = deobfNames.split(",");
-
-      for(int i = 0; i < obf.length; ++i) {
-         map.put(obf[i], deobf[i].toLowerCase());
-      }
-
    }
 }

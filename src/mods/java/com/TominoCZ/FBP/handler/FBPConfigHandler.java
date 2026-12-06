@@ -2,215 +2,121 @@ package com.TominoCZ.FBP.handler;
 
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.util.FBPObfUtil;
-import java.io.BufferedReader;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintWriter;
-import java.lang.reflect.Field;
-import java.nio.charset.Charset;
-import java.nio.file.Paths;
+import net.lax1dude.eaglercraft.v1_8.internal.vfs2.VFile2;
+import java.util.List;
 import net.minecraft.block.material.Material;
 
 public class FBPConfigHandler {
-   static FileInputStream fis;
-   static InputStreamReader isr;
-   static BufferedReader br;
-
    public FBPConfigHandler() {
    }
 
    public static void init() {
-      try {
-         defaults(false);
-         if (!Paths.get(FBP.config.getParent()).toFile().exists()) {
-            Paths.get(FBP.config.getParent()).toFile().mkdirs();
-         }
-
-         if (!FBP.config.exists()) {
-            FBP.config.createNewFile();
-            write();
-         }
-
-         if (!FBP.animBlacklistFile.exists()) {
-            FBP.animBlacklistFile.createNewFile();
-         }
-
-         if (!FBP.particleBlacklistFile.exists()) {
-            FBP.particleBlacklistFile.createNewFile();
-         }
-
-         if (!FBP.floatingMaterialsFile.exists()) {
-            FBP.floatingMaterialsFile.createNewFile();
-            FBP.INSTANCE.floatingMaterials.clear();
-            FBP.INSTANCE.floatingMaterials.add(Material.LEAVES);
-            FBP.INSTANCE.floatingMaterials.add(Material.PLANTS);
-            FBP.INSTANCE.floatingMaterials.add(Material.ICE);
-            FBP.INSTANCE.floatingMaterials.add(Material.PACKED_ICE);
-            FBP.INSTANCE.floatingMaterials.add(Material.CARPET);
-            FBP.INSTANCE.floatingMaterials.add(Material.WOOD);
-            FBP.INSTANCE.floatingMaterials.add(Material.WEB);
-         } else {
-            readFloatingMaterials();
-         }
-
-         read();
-         readAnimExceptions();
-         readParticleExceptions();
-         write();
-         writeAnimExceptions();
-         writeParticleExceptions();
-         writeFloatingMaterials();
-         closeStreams();
-      } catch (IOException var1) {
-         closeStreams();
+      defaults(false);
+      if (!FBP.config.exists()) {
          write();
       }
 
+      if (!FBP.animBlacklistFile.exists()) {
+         FBP.animBlacklistFile.setAllChars("");
+      }
+
+      if (!FBP.particleBlacklistFile.exists()) {
+         FBP.particleBlacklistFile.setAllChars("");
+      }
+
+      if (!FBP.floatingMaterialsFile.exists()) {
+         FBP.INSTANCE.floatingMaterials.clear();
+         FBP.INSTANCE.floatingMaterials.add(Material.LEAVES);
+         FBP.INSTANCE.floatingMaterials.add(Material.PLANTS);
+         FBP.INSTANCE.floatingMaterials.add(Material.ICE);
+         FBP.INSTANCE.floatingMaterials.add(Material.PACKED_ICE);
+         FBP.INSTANCE.floatingMaterials.add(Material.CARPET);
+         FBP.INSTANCE.floatingMaterials.add(Material.WOOD);
+         FBP.INSTANCE.floatingMaterials.add(Material.WEB);
+      } else {
+         readFloatingMaterials();
+      }
+
+      read();
+      readAnimExceptions();
+      readParticleExceptions();
+      write();
+      writeAnimExceptions();
+      writeParticleExceptions();
+      writeFloatingMaterials();
    }
 
    public static void write() {
-      try {
-         PrintWriter writer = new PrintWriter(FBP.config.getPath(), "UTF-8");
-         writer.println("enabled=" + FBP.enabled);
-         writer.println("weatherParticleDensity=" + FBP.weatherParticleDensity);
-         writer.println("particlesPerAxis=" + FBP.particlesPerAxis);
-         writer.println("restOnFloor=" + FBP.restOnFloor);
-         writer.println("waterPhysics=" + FBP.waterPhysics);
-         writer.println("fancyFlame=" + FBP.fancyFlame);
-         writer.println("fancySmoke=" + FBP.fancySmoke);
-         writer.println("fancyRain=" + FBP.fancyRain);
-         writer.println("fancySnow=" + FBP.fancySnow);
-         writer.println("spawnPlaceParticles=" + FBP.spawnPlaceParticles);
-         writer.println("fancyPlaceAnim=" + FBP.fancyPlaceAnim);
-         writer.println("animSmoothLighting=" + FBP.animSmoothLighting);
-         writer.println("smartBreaking=" + FBP.smartBreaking);
-         writer.println("lowTraction=" + FBP.lowTraction);
-         writer.println("bounceOffWalls=" + FBP.bounceOffWalls);
-         writer.println("showInMillis=" + FBP.showInMillis);
-         writer.println("randomRotation=" + FBP.randomRotation);
-         writer.println("cartoonMode=" + FBP.cartoonMode);
-         writer.println("entityCollision=" + FBP.entityCollision);
-         writer.println("randomizedScale=" + FBP.randomizedScale);
-         writer.println("randomFadingSpeed=" + FBP.randomFadingSpeed);
-         writer.println("spawnRedstoneBlockParticles=" + FBP.spawnRedstoneBlockParticles);
-         writer.println("spawnWhileFrozen=" + FBP.spawnWhileFrozen);
-         writer.println("infiniteDuration=" + FBP.infiniteDuration);
-         writer.println("minAge=" + FBP.minAge);
-         writer.println("maxAge=" + FBP.maxAge);
-         writer.println("scaleMult=" + FBP.scaleMult);
-         writer.println("gravityMult=" + FBP.gravityMult);
-         writer.print("rotationMult=" + FBP.rotationMult);
-         writer.close();
-      } catch (Exception var3) {
-         closeStreams();
-         if (!FBP.config.exists()) {
-            if (!Paths.get(FBP.config.getParent()).toFile().exists()) {
-               Paths.get(FBP.config.getParent()).toFile().mkdirs();
-            }
-
-            try {
-               FBP.config.createNewFile();
-            } catch (IOException var2) {
-               var2.printStackTrace();
-            }
-         }
-
-         write();
-      }
-
+      StringBuilder writer = new StringBuilder();
+      writer.append("enabled=").append(FBP.enabled).append('\n');
+      writer.append("weatherParticleDensity=").append(FBP.weatherParticleDensity).append('\n');
+      writer.append("particlesPerAxis=").append(FBP.particlesPerAxis).append('\n');
+      writer.append("restOnFloor=").append(FBP.restOnFloor).append('\n');
+      writer.append("waterPhysics=").append(FBP.waterPhysics).append('\n');
+      writer.append("fancyFlame=").append(FBP.fancyFlame).append('\n');
+      writer.append("fancySmoke=").append(FBP.fancySmoke).append('\n');
+      writer.append("fancyRain=").append(FBP.fancyRain).append('\n');
+      writer.append("fancySnow=").append(FBP.fancySnow).append('\n');
+      writer.append("spawnPlaceParticles=").append(FBP.spawnPlaceParticles).append('\n');
+      writer.append("fancyPlaceAnim=").append(FBP.fancyPlaceAnim).append('\n');
+      writer.append("animSmoothLighting=").append(FBP.animSmoothLighting).append('\n');
+      writer.append("smartBreaking=").append(FBP.smartBreaking).append('\n');
+      writer.append("lowTraction=").append(FBP.lowTraction).append('\n');
+      writer.append("bounceOffWalls=").append(FBP.bounceOffWalls).append('\n');
+      writer.append("showInMillis=").append(FBP.showInMillis).append('\n');
+      writer.append("randomRotation=").append(FBP.randomRotation).append('\n');
+      writer.append("cartoonMode=").append(FBP.cartoonMode).append('\n');
+      writer.append("entityCollision=").append(FBP.entityCollision).append('\n');
+      writer.append("randomizedScale=").append(FBP.randomizedScale).append('\n');
+      writer.append("randomFadingSpeed=").append(FBP.randomFadingSpeed).append('\n');
+      writer.append("spawnRedstoneBlockParticles=").append(FBP.spawnRedstoneBlockParticles).append('\n');
+      writer.append("spawnWhileFrozen=").append(FBP.spawnWhileFrozen).append('\n');
+      writer.append("infiniteDuration=").append(FBP.infiniteDuration).append('\n');
+      writer.append("minAge=").append(FBP.minAge).append('\n');
+      writer.append("maxAge=").append(FBP.maxAge).append('\n');
+      writer.append("scaleMult=").append(FBP.scaleMult).append('\n');
+      writer.append("gravityMult=").append(FBP.gravityMult).append('\n');
+      writer.append("rotationMult=").append(FBP.rotationMult);
+      FBP.config.setAllChars(writer.toString());
    }
 
    public static void writeAnimExceptions() {
-      try {
-         PrintWriter writer = new PrintWriter(FBP.animBlacklistFile.getPath(), "UTF-8");
-
-         for(String ex : FBP.INSTANCE.blockAnimBlacklist) {
-            writer.println(ex);
-         }
-
-         writer.close();
-      } catch (Exception var4) {
-         closeStreams();
-         if (!FBP.animBlacklistFile.exists()) {
-            if (!Paths.get(FBP.animBlacklistFile.getParent()).toFile().exists()) {
-               Paths.get(FBP.animBlacklistFile.getParent()).toFile().mkdirs();
-            }
-
-            try {
-               FBP.animBlacklistFile.createNewFile();
-            } catch (IOException var3) {
-               var3.printStackTrace();
-            }
-         }
-      }
-
+      writeLines(FBP.animBlacklistFile, FBP.INSTANCE.blockAnimBlacklist);
    }
 
    public static void writeParticleExceptions() {
-      try {
-         PrintWriter writer = new PrintWriter(FBP.particleBlacklistFile.getPath(), "UTF-8");
+      writeLines(FBP.particleBlacklistFile, FBP.INSTANCE.blockParticleBlacklist);
+   }
 
-         for(String ex : FBP.INSTANCE.blockParticleBlacklist) {
-            writer.println(ex);
-         }
+   static void writeLines(VFile2 file, List<String> lines) {
+      StringBuilder writer = new StringBuilder();
 
-         writer.close();
-      } catch (Exception var4) {
-         closeStreams();
-         if (!FBP.particleBlacklistFile.exists()) {
-            if (!Paths.get(FBP.particleBlacklistFile.getParent()).toFile().exists()) {
-               Paths.get(FBP.particleBlacklistFile.getParent()).toFile().mkdirs();
-            }
-
-            try {
-               FBP.particleBlacklistFile.createNewFile();
-            } catch (IOException var3) {
-               var3.printStackTrace();
-            }
-         }
+      for(int i = 0, l = lines.size(); i < l; ++i) {
+         writer.append(lines.get(i)).append('\n');
       }
 
+      file.setAllChars(writer.toString());
    }
 
    static void writeFloatingMaterials() {
-      try {
-         PrintWriter writer = new PrintWriter(FBP.floatingMaterialsFile.getPath(), "UTF-8");
-         Field[] materials = Material.class.getDeclaredFields();
+      StringBuilder writer = new StringBuilder();
 
-         for(Field f : materials) {
-            String fieldName = f.getName();
-            if (f.getType() == Material.class) {
-               String translated = FBPObfUtil.translateObfMaterialName(fieldName).toLowerCase();
-
-               try {
-                  Material mat = (Material)f.get((Object)null);
-                  if (mat != Material.AIR) {
-                     boolean flag = FBP.INSTANCE.doesMaterialFloat(mat);
-                     writer.println(translated + "=" + flag);
-                  }
-               } catch (Exception var10) {
-                  ;
-               }
-            }
+      for(int i = 0; i < FBPObfUtil.MATERIALS.length; ++i) {
+         Material mat = FBPObfUtil.MATERIALS[i];
+         if (mat != Material.AIR) {
+            writer.append(FBPObfUtil.NAMES[i]).append('=').append(FBP.INSTANCE.doesMaterialFloat(mat)).append('\n');
          }
-
-         writer.close();
-      } catch (Exception var11) {
-         closeStreams();
       }
 
+      FBP.floatingMaterialsFile.setAllChars(writer.toString());
    }
 
    static void read() {
-      try {
-         fis = new FileInputStream(FBP.config);
-         isr = new InputStreamReader(fis, Charset.forName("UTF-8"));
-         br = new BufferedReader(isr);
+      String[] lines = FBP.config.getAllLines();
 
-         String line;
-         while((line = br.readLine()) != null) {
-            line = line.replaceAll(" ", "");
+      try {
+         for(int i = 0; i < lines.length; ++i) {
+            String line = lines[i].replaceAll(" ", "");
             if (line.contains("enabled=")) {
                FBP.enabled = Boolean.valueOf(line.replace("enabled=", "")).booleanValue();
             } else if (line.contains("weatherParticleDensity=")) {
@@ -271,111 +177,66 @@ public class FBPConfigHandler {
                FBP.rotationMult = Double.valueOf(line.replace("rotationMult=", "")).doubleValue();
             }
          }
-
-         closeStreams();
-      } catch (Exception var1) {
-         closeStreams();
+      } catch (NumberFormatException var1) {
          write();
       }
 
    }
 
    static void readAnimExceptions() {
-      try {
-         fis = new FileInputStream(FBP.animBlacklistFile);
-         isr = new InputStreamReader(fis, Charset.forName("UTF-8"));
-         br = new BufferedReader(isr);
-         FBP.INSTANCE.resetBlacklist(false);
-
-         String line;
-         while((line = br.readLine()) != null && !(line = line.replaceAll(" ", "").toLowerCase()).equals("")) {
-            FBP.INSTANCE.addToBlacklist(line, false);
-         }
-      } catch (Exception var1) {
-         ;
-      }
-
-      closeStreams();
+      FBP.INSTANCE.resetBlacklist(false);
+      readExceptions(FBP.animBlacklistFile, false);
    }
 
    static void readParticleExceptions() {
-      try {
-         fis = new FileInputStream(FBP.particleBlacklistFile);
-         isr = new InputStreamReader(fis, Charset.forName("UTF-8"));
-         br = new BufferedReader(isr);
-         FBP.INSTANCE.resetBlacklist(true);
+      FBP.INSTANCE.resetBlacklist(true);
+      readExceptions(FBP.particleBlacklistFile, true);
+   }
 
-         String line;
-         while((line = br.readLine()) != null && !(line = line.replaceAll(" ", "").toLowerCase()).equals("")) {
-            FBP.INSTANCE.addToBlacklist(line, true);
+   static void readExceptions(VFile2 file, boolean particle) {
+      String[] lines = file.getAllLines();
+
+      for(int i = 0; i < lines.length; ++i) {
+         String line = lines[i].replaceAll(" ", "").toLowerCase();
+         if (line.equals("")) {
+            break;
          }
-      } catch (Exception var1) {
-         ;
+
+         FBP.INSTANCE.addToBlacklist(line, particle);
       }
 
-      closeStreams();
    }
 
    static void readFloatingMaterials() {
-      try {
-         fis = new FileInputStream(FBP.floatingMaterialsFile);
-         isr = new InputStreamReader(fis, Charset.forName("UTF-8"));
-         br = new BufferedReader(isr);
-         FBP.INSTANCE.floatingMaterials.clear();
-         Field[] materials = Material.class.getDeclaredFields();
+      FBP.INSTANCE.floatingMaterials.clear();
+      String[] lines = FBP.floatingMaterialsFile.getAllLines();
 
-         String line;
-         while((line = br.readLine()) != null) {
-            line = line.trim().toLowerCase();
-            String[] split = line.split("=");
-            if (split.length >= 2) {
-               String materialName = split[0].replace("_", "");
-               boolean flag = Boolean.parseBoolean(split[1]);
-               if (flag) {
-                  boolean found = false;
+      for(int i = 0; i < lines.length; ++i) {
+         String line = lines[i].trim().toLowerCase();
+         String[] split = line.split("=");
+         if (split.length >= 2) {
+            String materialName = split[0].replace("_", "");
+            boolean flag = Boolean.parseBoolean(split[1]);
+            if (flag) {
+               boolean found = false;
 
-                  for(Field f : materials) {
-                     String fieldName = f.getName();
-                     if (f.getType() == Material.class) {
-                        String translated = FBPObfUtil.translateObfMaterialName(fieldName).toLowerCase().replace("_", "");
-                        if (materialName.equals(translated)) {
-                           try {
-                              Material mat = (Material)f.get((Object)null);
-                              if (!FBP.INSTANCE.floatingMaterials.contains(mat)) {
-                                 FBP.INSTANCE.floatingMaterials.add(mat);
-                              }
-
-                              found = true;
-                              break;
-                           } catch (Exception var13) {
-                              ;
-                           }
-                        }
+               for(int j = 0; j < FBPObfUtil.NAMES.length; ++j) {
+                  if (materialName.equals(FBPObfUtil.NAMES[j].replace("_", ""))) {
+                     Material mat = FBPObfUtil.MATERIALS[j];
+                     if (!FBP.INSTANCE.floatingMaterials.contains(mat)) {
+                        FBP.INSTANCE.floatingMaterials.add(mat);
                      }
-                  }
 
-                  if (!found) {
-                     System.out.println("[FBP]: Material not recognized: " + materialName);
+                     found = true;
+                     break;
                   }
+               }
+
+               if (!found) {
+                  System.out.println("[FBP]: Material not recognized: " + materialName);
                }
             }
          }
-
-         closeStreams();
-      } catch (Exception var14) {
-         closeStreams();
-         write();
-      }
-
-   }
-
-   static void closeStreams() {
-      try {
-         br.close();
-         isr.close();
-         fis.close();
-      } catch (Exception var1) {
-         var1.printStackTrace();
       }
 
    }

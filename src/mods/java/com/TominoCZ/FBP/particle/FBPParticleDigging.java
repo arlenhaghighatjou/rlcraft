@@ -75,11 +75,7 @@ public class FBPParticleDigging extends ParticleDigging {
       this.facing = facing;
       this.createRotationMatrix();
 
-      try {
-         FBP.setSourcePos.invokeExact(this, new BlockPos(xCoordIn, yCoordIn, zCoordIn));
-      } catch (Throwable var28) {
-         var28.printStackTrace();
-      }
+      this.sourcePos = new BlockPos(xCoordIn, yCoordIn, zCoordIn);
 
       if (scale > -1.0F) {
          this.particleScale = scale;
@@ -105,7 +101,7 @@ public class FBPParticleDigging extends ParticleDigging {
       Block b = state.getBlock();
       this.particleGravity = (float)((double)b.blockParticleGravity * FBP.gravityMult);
       this.particleScale = (float)(FBP.scaleMult * (double)(FBP.randomizedScale ? this.particleScale : 1.0F));
-      this.particleMaxAge = (int)FBP.random.nextDouble((double)FBP.minAge, (double)FBP.maxAge + 0.5D);
+      this.particleMaxAge = (int)FBP.nextDouble((double)FBP.minAge, (double)FBP.maxAge + 0.5D);
       this.scaleAlpha = (double)this.particleScale * 0.82D;
       this.destroyed = facing == null;
       if (texture == null) {
@@ -129,7 +125,7 @@ public class FBPParticleDigging extends ParticleDigging {
       }
 
       if (FBP.randomFadingSpeed) {
-         this.endMult = MathHelper.clamp(FBP.random.nextDouble(0.5D, 0.9D), 0.55D, 0.8D);
+         this.endMult = MathHelper.clamp(FBP.nextDouble(0.5D, 0.9D), 0.55D, 0.8D);
       }
 
       this.prevGravity = this.particleGravity;
@@ -238,7 +234,7 @@ public class FBPParticleDigging extends ParticleDigging {
             } else {
                if (this.modeDebounce) {
                   this.modeDebounce = false;
-                  this.rot.z = FBP.random.nextDouble(30.0D, 400.0D);
+                  this.rot.z = FBP.nextDouble(30.0D, 400.0D);
                }
 
                if (allowedToMove) {

@@ -1,5 +1,6 @@
 package com.TominoCZ.FBP.handler;
 
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.gui.FBPGuiBlacklist;
 import com.TominoCZ.FBP.gui.FBPGuiMenuPage0;
@@ -9,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.RayTraceResult.Type;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent.KeyInputEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent.MouseInputEvent;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
@@ -24,12 +24,15 @@ public class FBPKeyInputHandler {
       INSTANCE = this;
    }
 
-   @SubscribeEvent
+   public void register(EventBus bus) {
+      bus.register(KeyInputEvent.class, this::onKeyboardInput);
+      bus.register(MouseInputEvent.class, this::onMouseInput);
+   }
+
    public void onKeyboardInput(KeyInputEvent e) {
       this.onInput();
    }
 
-   @SubscribeEvent
    public void onMouseInput(MouseInputEvent e) {
       this.onInput();
    }

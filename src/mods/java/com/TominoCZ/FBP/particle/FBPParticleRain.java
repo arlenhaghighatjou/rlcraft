@@ -36,11 +36,7 @@ public class FBPParticleRain extends ParticleDigging {
    public FBPParticleRain(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn, IBlockState state) {
       super(worldIn, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, state);
 
-      try {
-         FBP.setSourcePos.invokeExact(this, new BlockPos(xCoordIn, yCoordIn, zCoordIn));
-      } catch (Throwable var16) {
-         var16.printStackTrace();
-      }
+      this.sourcePos = new BlockPos(xCoordIn, yCoordIn, zCoordIn);
 
       this.AngleY = FBP.random.nextDouble() * 45.0D;
       this.motionX = xSpeedIn;
@@ -49,12 +45,12 @@ public class FBPParticleRain extends ParticleDigging {
       this.particleGravity = 0.025F;
       this.sourceState = state;
       this.mc = Minecraft.getMinecraft();
-      this.particleMaxAge = (int)FBP.random.nextDouble(50.0D, 70.0D);
+      this.particleMaxAge = (int)FBP.nextDouble(50.0D, 70.0D);
       this.particleAlpha = 0.0F;
       this.particleScale = 0.0F;
       this.canCollide = true;
       if (FBP.randomFadingSpeed) {
-         this.endMult *= FBP.random.nextDouble(0.85D, 1.0D);
+         this.endMult *= FBP.nextDouble(0.85D, 1.0D);
       }
 
    }

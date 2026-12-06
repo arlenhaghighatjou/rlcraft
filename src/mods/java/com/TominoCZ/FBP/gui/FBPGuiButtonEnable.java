@@ -1,7 +1,7 @@
 package com.TominoCZ.FBP.gui;
 
 import com.TominoCZ.FBP.FBP;
-import java.awt.Dimension;
+import com.arlenh7.eaglercraft.awt.Dimension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;

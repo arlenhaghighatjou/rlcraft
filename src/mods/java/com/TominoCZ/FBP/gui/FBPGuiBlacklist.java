@@ -1,5 +1,6 @@
 package com.TominoCZ.FBP.gui;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.handler.FBPConfigHandler;
 import com.TominoCZ.FBP.handler.FBPKeyInputHandler;
@@ -15,8 +16,7 @@ import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
+import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
@@ -152,7 +152,7 @@ public class FBPGuiBlacklist extends GuiScreen {
       int x = this.width / 2 - 32;
       int y = this.height / 2 - 30 - 60;
       GlStateManager.enableDepth();
-      GlStateManager.enableLight(0);
+      RenderHelper.enableGUIStandardItemLighting();
       GlStateManager.translate((float)x, (float)y, 0.0F);
       GlStateManager.scale(4.0F, 4.0F, 4.0F);
       GlStateManager.enableColorMaterial();
@@ -182,8 +182,8 @@ public class FBPGuiBlacklist extends GuiScreen {
       this.mc.getTextureManager().bindTexture(FBP.FBP_WIDGETS);
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       GlStateManager.enableBlend();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
-      GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
+      GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
       GuiButton mouseOver = this.animation.isMouseOver() ? this.animation : (this.particle.isMouseOver() ? this.particle : null);
       int imageDiameter = 20;
       this.drawTexturedModalRect(mouseX - imageDiameter / 2, mouseY - imageDiameter / 2, mouseOver != null && !mouseOver.enabled ? 256 - imageDiameter * 2 : 256 - imageDiameter, 256 - imageDiameter, imageDiameter, imageDiameter);

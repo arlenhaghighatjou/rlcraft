@@ -1,5 +1,6 @@
 package com.TominoCZ.FBP.renderer;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import com.TominoCZ.FBP.FBP;
 import com.TominoCZ.FBP.particle.FBPParticleRain;
 import com.TominoCZ.FBP.particle.FBPParticleSnow;
@@ -7,10 +8,9 @@ import net.lax1dude.eaglercraft.v1_8.EaglercraftRandom;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
+import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
@@ -55,9 +55,9 @@ public class FBPWeatherRenderer extends IRenderHandler {
             Tessellator tessellator = Tessellator.getInstance();
             WorldRenderer bufferbuilder = tessellator.getBuffer();
             GlStateManager.disableCull();
-            GlStateManager.glNormal3f(0.0F, 1.0F, 0.0F);
+            EaglercraftGPU.glNormal3f(0.0F, 1.0F, 0.0F);
             GlStateManager.enableBlend();
-            GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+            GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
             GlStateManager.alphaFunc(516, 0.1F);
             double d0 = entity.lastTickPosX + (entity.posX - entity.lastTickPosX) * (double)partialTicks;
             double d1 = entity.lastTickPosY + (entity.posY - entity.lastTickPosY) * (double)partialTicks;
@@ -205,10 +205,10 @@ public class FBPWeatherRenderer extends IRenderHandler {
                         float finalTemp = this.mc.world.getBiomeProvider().getTemperatureAtHeight(temp, surfaceHeight);
                         if (finalTemp < 0.15F) {
                            if (FBP.fancySnow && i % 2 == 0) {
-                              this.mc.effectRenderer.addEffect(new FBPParticleSnow(this.mc.world, X, (double)Y, Z, FBP.random.nextDouble(-0.5D, 0.5D), FBP.random.nextDouble(0.25D, 1.0D) + mT * 1.5D, FBP.random.nextDouble(-0.5D, 0.5D), Blocks.SNOW.getDefaultState()));
+                              this.mc.effectRenderer.addEffect(new FBPParticleSnow(this.mc.world, X, (double)Y, Z, FBP.nextDouble(-0.5D, 0.5D), FBP.nextDouble(0.25D, 1.0D) + mT * 1.5D, FBP.nextDouble(-0.5D, 0.5D), Blocks.SNOW.getDefaultState()));
                            }
                         } else if (FBP.fancyRain) {
-                           this.mc.effectRenderer.addEffect(new FBPParticleRain(this.mc.world, X, (double)Y, Z, 0.1D, FBP.random.nextDouble(0.75D, 0.99D) + mT / 2.0D, 0.1D, Blocks.SNOW.getDefaultState()));
+                           this.mc.effectRenderer.addEffect(new FBPParticleRain(this.mc.world, X, (double)Y, Z, 0.1D, FBP.nextDouble(0.75D, 0.99D) + mT / 2.0D, 0.1D, Blocks.SNOW.getDefaultState()));
                         }
 
                         ++j;

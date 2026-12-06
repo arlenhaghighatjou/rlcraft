@@ -1,5 +1,6 @@
 package com.TominoCZ.FBP.gui;
 
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import com.TominoCZ.FBP.FBP;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -8,8 +9,6 @@ import net.minecraft.client.gui.GuiScreen;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 
@@ -30,7 +29,7 @@ public class FBPGuiHelper extends GuiScreen {
       overlayBackground(0, top, 255, 255, top, bottom, 0, width);
       overlayBackground(bottom, height, 255, 255, top, bottom, 0, width);
       GlStateManager.enableBlend();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ZERO, DestFactor.ONE);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ZERO, RealOpenGLEnums.GL_ONE);
       GlStateManager.disableAlpha();
       GlStateManager.shadeModel(7425);
       GlStateManager.disableTexture2D();
