@@ -364,7 +364,6 @@ public class Village implements net.minecraftforge.common.capabilities.ICapabili
                 villagedoorinfo.resetDoorOpeningRestrictionCounter();
             }
 
-            if (world.isBlockLoaded(villagedoorinfo.getDoorBlockPos())) // Forge: check that the door block is loaded to avoid loading chunks
             if (!this.isWoodDoor(villagedoorinfo.getDoorBlockPos()) || Math.abs(this.tickCounter - villagedoorinfo.getLastActivityTimestamp()) > 1200)
             {
                 this.centerHelper = this.centerHelper.subtract(villagedoorinfo.getDoorBlockPos());
@@ -382,6 +381,11 @@ public class Village implements net.minecraftforge.common.capabilities.ICapabili
 
     private boolean isWoodDoor(BlockPos pos)
     {
+        if (!this.world.isBlockLoaded(pos))
+        {
+            return false;
+        }
+
         IBlockState iblockstate = this.world.getBlockState(pos);
         Block block = iblockstate.getBlock();
 
