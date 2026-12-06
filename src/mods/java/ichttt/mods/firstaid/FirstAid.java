@@ -105,7 +105,24 @@ public class FirstAid {
          LOGGER.warn("Disable debug in firstaid config");
       }
 
-      ichttt.mods.firstaid.common.EventHandler.register(MinecraftForge.EVENT_BUS);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.entity.living.LivingHurtEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST, false, ichttt.mods.firstaid.common.EventHandler::onLivingHurt);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.entity.ProjectileImpactEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST, false, ichttt.mods.firstaid.common.EventHandler::onProjectileImpact);
+      MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.AttachCapabilitiesEvent.class, net.minecraft.entity.Entity.class, ichttt.mods.firstaid.common.EventHandler::registerCapability);
+      MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.Item.class, ichttt.mods.firstaid.common.EventHandler::registerItems);
+      MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.potion.Potion.class, ichttt.mods.firstaid.common.EventHandler::registerPotion);
+      MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.util.SoundEvent.class, ichttt.mods.firstaid.common.EventHandler::registerSound);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.TickEvent.PlayerTickEvent.class, ichttt.mods.firstaid.common.EventHandler::tickPlayers);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.TickEvent.WorldTickEvent.class, ichttt.mods.firstaid.common.EventHandler::tickWorld);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.LootTableLoadEvent.class, ichttt.mods.firstaid.common.EventHandler::onLootTableLoad);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent.class, ichttt.mods.firstaid.common.EventHandler::onConfigChange);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.entity.living.LivingHealEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.LOW, false, ichttt.mods.firstaid.common.EventHandler::onHeal);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.HIGH, false, ichttt.mods.firstaid.common.EventHandler::onLogin);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.LOW, false, ichttt.mods.firstaid.common.EventHandler::onLogout);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.world.WorldEvent.Load.class, ichttt.mods.firstaid.common.EventHandler::onWorldLoad);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent.class, ichttt.mods.firstaid.common.EventHandler::onDimensionChange);
+      MinecraftForge.EVENT_BUS.register(com.creativemd.playerrevive.api.event.PlayerKilledEvent.class, ichttt.mods.firstaid.common.EventHandler::onPlayerBleedToDeath);
+      MinecraftForge.EVENT_BUS.register(com.creativemd.playerrevive.api.event.PlayerRevivedEvent.class, ichttt.mods.firstaid.common.EventHandler::onPlayerRevived);
+      MinecraftForge.EVENT_BUS.register(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent.class, net.minecraftforge.fml.common.eventhandler.EventPriority.LOW, false, ichttt.mods.firstaid.common.EventHandler::onPlayerRespawn);
       proxy.preInit();
       HealingItemApiHelperImpl.init();
       RegistryManager.setupRegistries();

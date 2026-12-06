@@ -1,6 +1,5 @@
 package com.oblivioussp.spartanweaponry.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.oblivioussp.spartanweaponry.util.SoundEventSW;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
@@ -17,10 +16,6 @@ public class SoundRegistry {
    public static final SoundEvent BOOMERANG_FLIGHT = new SoundEventSW(new ResourceLocation("spartanweaponry", "boomerang_flight"));
 
    public SoundRegistry() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, SoundEvent.class, SoundRegistry::registerSounds);
    }
 
    public static void registerSounds(Register<SoundEvent> ev) {

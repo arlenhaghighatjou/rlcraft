@@ -1,7 +1,6 @@
 package hunternif.mc.atlas;
 
 import net.minecraftforge.registries.ObjectHolderRegistry;
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.google.common.collect.UnmodifiableIterator;
 import hunternif.mc.atlas.item.ItemAtlas;
 import hunternif.mc.atlas.item.ItemEmptyAtlas;
@@ -26,13 +25,6 @@ public class RegistrarAntiqueAtlas {
    public static ItemAtlas ATLAS = new ItemAtlas();
 
    public RegistrarAntiqueAtlas() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Item.class, RegistrarAntiqueAtlas::registerItems);
-      bus.registerGeneric(Register.class, IRecipe.class, RegistrarAntiqueAtlas::registerRecipes);
-      bus.register(ModelRegistryEvent.class, RegistrarAntiqueAtlas::registerModels);
-      bus.registerGeneric(MissingMappings.class, Item.class, RegistrarAntiqueAtlas::handleMissingMapping);
    }
 
    public static void registerItems(Register<Item> event) {

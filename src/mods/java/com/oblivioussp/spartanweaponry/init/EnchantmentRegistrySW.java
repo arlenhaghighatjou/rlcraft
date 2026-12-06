@@ -1,6 +1,5 @@
 package com.oblivioussp.spartanweaponry.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.google.common.collect.ImmutableMap;
 import com.oblivioussp.spartanweaponry.enchantment.EnchantmentCrossbowRapidLoad;
 import com.oblivioussp.spartanweaponry.enchantment.EnchantmentCrossbowSharpshooter;
@@ -40,11 +39,6 @@ public class EnchantmentRegistrySW {
    public static final Map<ResourceLocation, Enchantment> REMAP_VALUES = ImmutableMap.<ResourceLocation, Enchantment>builder().put(new ResourceLocation("spartanweaponry", "throwing_range"), THROWING_RANGE).put(new ResourceLocation("spartanweaponry", "throwing_damage"), THROWING_DAMAGE).put(new ResourceLocation("spartanweaponry", "throwing_fire"), THROWING_FIRE).put(new ResourceLocation("spartanweaponry", "throwing_luck"), THROWING_LUCK).put(new ResourceLocation("spartanweaponry", "throwing_charge"), THROWING_CHARGE).put(new ResourceLocation("spartanweaponry", "throwing_ammo"), THROWING_AMMO).build();
 
    public EnchantmentRegistrySW() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Enchantment.class, EnchantmentRegistrySW::register);
-      bus.registerGeneric(MissingMappings.class, Enchantment.class, EnchantmentRegistrySW::remapToNewValues);
    }
 
    public static void register(Register<Enchantment> ev) {

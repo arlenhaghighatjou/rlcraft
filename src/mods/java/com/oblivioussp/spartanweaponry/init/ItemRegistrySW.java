@@ -1,7 +1,6 @@
 package com.oblivioussp.spartanweaponry.init;
 
 import net.lax1dude.eaglercraft.v1_8.HString;
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.oblivioussp.spartanweaponry.api.ToolMaterialEx;
 import com.oblivioussp.spartanweaponry.api.WeaponProperties;
 import com.oblivioussp.spartanweaponry.api.weaponproperty.WeaponProperty;
@@ -212,10 +211,6 @@ public class ItemRegistrySW {
    public static ItemDynamite dynamite = new ItemDynamite("dynamite");
 
    public ItemRegistrySW() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Item.class, ItemRegistrySW::registerItems);
    }
 
    public static void registerItems(Register<Item> ev) {

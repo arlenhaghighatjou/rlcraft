@@ -36,7 +36,8 @@ public class SpartanDefiled {
       if (event instanceof FMLConstructionEvent) {
          instance = this;
          proxy = FMLCommonHandler.instance().getSide() == Side.CLIENT ? new fr.samlegamer.spartandefiled.proxy.ClientProxy() : new fr.samlegamer.spartandefiled.proxy.ServerProxy();
-         fr.samlegamer.spartandefiled.items.SDItemsRegistry.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.Item.class, fr.samlegamer.spartandefiled.items.SDItemsRegistry::registerItems);
+         MinecraftForge.EVENT_BUS.register(net.minecraftforge.client.event.ModelRegistryEvent.class, fr.samlegamer.spartandefiled.items.SDItemsRegistry::registerModels);
       } else if (event instanceof FMLPreInitializationEvent) {
          this.preInit((FMLPreInitializationEvent)event);
       } else if (event instanceof FMLInitializationEvent) {

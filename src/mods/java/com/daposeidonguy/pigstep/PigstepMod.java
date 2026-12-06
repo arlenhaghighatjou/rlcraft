@@ -16,7 +16,7 @@ import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 public class PigstepMod {
    public void handleModStateEvent(FMLEvent event) {
       if (event instanceof FMLConstructionEvent) {
-         com.daposeidonguy.pigstep.common.LootTableHandler.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.register(net.minecraftforge.event.LootTableLoadEvent.class, com.daposeidonguy.pigstep.common.LootTableHandler::lootLoad);
          com.daposeidonguy.pigstep.common.items.ItemHandler.register(MinecraftForge.EVENT_BUS);
       }
 

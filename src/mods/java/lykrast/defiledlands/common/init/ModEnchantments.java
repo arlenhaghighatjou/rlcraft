@@ -1,6 +1,5 @@
 package lykrast.defiledlands.common.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.google.common.base.Predicate;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,10 +35,6 @@ public class ModEnchantments {
    public static Enchantment blazing = register(new EnchantmentBlazing(Rarity.VERY_RARE), "blazing");
 
    public ModEnchantments() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Enchantment.class, ModEnchantments::registerEnchantments);
    }
 
    public static void registerEnchantments(Register<Enchantment> event) {

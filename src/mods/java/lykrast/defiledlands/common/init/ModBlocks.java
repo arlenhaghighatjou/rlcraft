@@ -1,6 +1,5 @@
 package lykrast.defiledlands.common.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import java.util.ArrayList;
 import java.util.List;
 import lykrast.defiledlands.common.block.BlockBlastem;
@@ -87,11 +86,6 @@ public class ModBlocks {
    public static Block conjuringAltar = registerBlock(new BlockConjuringAltar(3.0F, 15.0F), "conjuring_altar");
 
    public ModBlocks() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Block.class, ModBlocks::registerBlocks);
-      bus.register(ModelRegistryEvent.class, ModBlocks::registerModels);
    }
 
    public static void registerBlocks(Register<Block> event) {

@@ -1,6 +1,5 @@
 package com.daposeidonguy.pigstep.common;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.daposeidonguy.pigstep.common.items.ItemHandler;
 import net.minecraft.world.storage.loot.LootEntry;
 import net.minecraft.world.storage.loot.LootEntryEmpty;
@@ -16,10 +15,6 @@ public class LootTableHandler {
    public static LootEntry empty = new LootEntryEmpty(90, 50, new LootCondition[0], "pigstep:empty");
 
    public LootTableHandler() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.register(LootTableLoadEvent.class, LootTableHandler::lootLoad);
    }
 
    public static void lootLoad(LootTableLoadEvent event) {

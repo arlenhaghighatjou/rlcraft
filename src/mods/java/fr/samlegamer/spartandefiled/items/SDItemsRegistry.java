@@ -1,6 +1,5 @@
 package fr.samlegamer.spartandefiled.items;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import com.oblivioussp.spartanweaponry.api.IWeaponCallback;
 import com.oblivioussp.spartanweaponry.api.SpartanWeaponryAPI;
 import com.oblivioussp.spartanweaponry.api.weaponproperty.WeaponProperty;
@@ -31,11 +30,6 @@ public class SDItemsRegistry {
    private static final Set<Item> ALL_ITEMS = new HashSet();
 
    public SDItemsRegistry() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Item.class, SDItemsRegistry::registerItems);
-      bus.register(ModelRegistryEvent.class, SDItemsRegistry::registerModels);
    }
 
    public static void registerItems(Register<Item> ev) {

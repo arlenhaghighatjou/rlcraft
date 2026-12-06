@@ -1,6 +1,5 @@
 package lykrast.defiledlands.common.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import baubles.api.BaubleType;
 import java.util.ArrayList;
 import java.util.List;
@@ -145,11 +144,6 @@ public class ModItems {
    public static ArmorMaterial materialScalesGolden = EnumHelper.addArmorMaterial("bookWyrmScalesGolden", "book_wyrm_scale_golden", 10, new int[]{1, 3, 4, 2}, 25, SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, 1.0F);
 
    public ModItems() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Item.class, ModItems::registerItems);
-      bus.register(ModelRegistryEvent.class, ModItems::registerModels);
    }
 
    public static void registerItems(Register<Item> event) {

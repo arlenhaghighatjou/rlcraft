@@ -1,7 +1,6 @@
 package ichttt.mods.firstaid.common;
 
 import net.lax1dude.eaglercraft.v1_8.netty.Unpooled;
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import net.minecraftforge.registries.ObjectHolderRegistry;
 import com.creativemd.playerrevive.api.event.PlayerKilledEvent;
 import com.creativemd.playerrevive.api.event.PlayerRevivedEvent;
@@ -86,27 +85,6 @@ public class EventHandler {
    public static final Map<EntityPlayer, Pair<Entity, RayTraceResult>> HIT_LIST = new WeakHashMap();
 
    public EventHandler() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.register(LivingHurtEvent.class, EventPriority.LOWEST, false, EventHandler::onLivingHurt);
-      bus.register(ProjectileImpactEvent.class, EventPriority.LOWEST, false, EventHandler::onProjectileImpact);
-      bus.registerGeneric(AttachCapabilitiesEvent.class, Entity.class, EventHandler::registerCapability);
-      bus.registerGeneric(Register.class, Item.class, EventHandler::registerItems);
-      bus.registerGeneric(Register.class, Potion.class, EventHandler::registerPotion);
-      bus.registerGeneric(Register.class, SoundEvent.class, EventHandler::registerSound);
-      bus.register(PlayerTickEvent.class, EventHandler::tickPlayers);
-      bus.register(WorldTickEvent.class, EventHandler::tickWorld);
-      bus.register(LootTableLoadEvent.class, EventHandler::onLootTableLoad);
-      bus.register(OnConfigChangedEvent.class, EventHandler::onConfigChange);
-      bus.register(LivingHealEvent.class, EventPriority.LOW, false, EventHandler::onHeal);
-      bus.register(PlayerLoggedInEvent.class, EventPriority.HIGH, false, EventHandler::onLogin);
-      bus.register(PlayerLoggedOutEvent.class, EventPriority.LOW, false, EventHandler::onLogout);
-      bus.register(Load.class, EventHandler::onWorldLoad);
-      bus.register(PlayerChangedDimensionEvent.class, EventHandler::onDimensionChange);
-      bus.register(PlayerKilledEvent.class, EventHandler::onPlayerBleedToDeath);
-      bus.register(PlayerRevivedEvent.class, EventHandler::onPlayerRevived);
-      bus.register(PlayerRespawnEvent.class, EventPriority.LOW, false, EventHandler::onPlayerRespawn);
    }
 
    public static void onLivingHurt(LivingHurtEvent event) {

@@ -1,6 +1,5 @@
 package lykrast.defiledlands.common.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import java.util.ArrayList;
 import java.util.List;
 import lykrast.defiledlands.common.potion.PotionGeneric;
@@ -15,10 +14,6 @@ public class ModPotions {
    public static Potion bleeding = register(new PotionGeneric(true, 16711680, 2, 40), "bleeding");
 
    public ModPotions() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Potion.class, ModPotions::registerPotions);
    }
 
    public static void registerPotions(Register<Potion> event) {

@@ -1,6 +1,5 @@
 package lykrast.defiledlands.common.init;
 
-import net.minecraftforge.fml.common.eventhandler.EventBus;
 import lykrast.defiledlands.common.util.Config;
 import lykrast.defiledlands.common.world.biome.BiomeDefiled;
 import lykrast.defiledlands.common.world.biome.BiomeDesertDefiled;
@@ -29,10 +28,6 @@ public class ModBiomes {
    public static BiomeDefiled icePlainsDefiled = new BiomeIcePlainsDefiled();
 
    public ModBiomes() {
-   }
-
-   public static void register(EventBus bus) {
-      bus.registerGeneric(Register.class, Biome.class, ModBiomes::registerBiomes);
    }
 
    public static void registerBiomes(Register<Biome> event) {

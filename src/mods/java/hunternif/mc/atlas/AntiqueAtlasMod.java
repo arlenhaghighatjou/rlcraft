@@ -58,7 +58,10 @@ public class AntiqueAtlasMod {
          hunternif.mc.atlas.SettingsConfig.register();
          hunternif.mc.atlas.RegistrarAntiqueAtlas.registerHolders();
          hunternif.mc.atlas.api.AtlasAPI.registerHolders();
-         hunternif.mc.atlas.RegistrarAntiqueAtlas.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.Item.class, hunternif.mc.atlas.RegistrarAntiqueAtlas::registerItems);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.crafting.IRecipe.class, hunternif.mc.atlas.RegistrarAntiqueAtlas::registerRecipes);
+         MinecraftForge.EVENT_BUS.register(net.minecraftforge.client.event.ModelRegistryEvent.class, hunternif.mc.atlas.RegistrarAntiqueAtlas::registerModels);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.MissingMappings.class, net.minecraft.item.Item.class, hunternif.mc.atlas.RegistrarAntiqueAtlas::handleMissingMapping);
          hunternif.mc.atlas.SettingsConfig.register(MinecraftForge.EVENT_BUS);
       } else if (event instanceof FMLPreInitializationEvent) {
          this.preInit((FMLPreInitializationEvent)event);

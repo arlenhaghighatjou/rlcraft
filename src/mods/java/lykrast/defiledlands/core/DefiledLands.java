@@ -34,14 +34,16 @@ public class DefiledLands {
       if (event instanceof FMLConstructionEvent) {
          instance = this;
          proxy = FMLCommonHandler.instance().getSide() == Side.CLIENT ? new lykrast.defiledlands.core.ClientProxy() : new lykrast.defiledlands.core.CommonProxy();
-         lykrast.defiledlands.common.init.ModBiomes.register(MinecraftForge.EVENT_BUS);
-         lykrast.defiledlands.common.init.ModBlocks.register(MinecraftForge.EVENT_BUS);
-         lykrast.defiledlands.common.init.ModEnchantments.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.world.biome.Biome.class, lykrast.defiledlands.common.init.ModBiomes::registerBiomes);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.block.Block.class, lykrast.defiledlands.common.init.ModBlocks::registerBlocks);
+         MinecraftForge.EVENT_BUS.register(net.minecraftforge.client.event.ModelRegistryEvent.class, lykrast.defiledlands.common.init.ModBlocks::registerModels);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.enchantment.Enchantment.class, lykrast.defiledlands.common.init.ModEnchantments::registerEnchantments);
          lykrast.defiledlands.common.init.ModEntities.register(MinecraftForge.EVENT_BUS);
-         lykrast.defiledlands.common.init.ModItems.register(MinecraftForge.EVENT_BUS);
-         lykrast.defiledlands.common.init.ModPotions.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.Item.class, lykrast.defiledlands.common.init.ModItems::registerItems);
+         MinecraftForge.EVENT_BUS.register(net.minecraftforge.client.event.ModelRegistryEvent.class, lykrast.defiledlands.common.init.ModItems::registerModels);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.potion.Potion.class, lykrast.defiledlands.common.init.ModPotions::registerPotions);
          lykrast.defiledlands.common.init.ModRecipes.register(MinecraftForge.EVENT_BUS);
-         lykrast.defiledlands.common.init.ModSounds.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.util.SoundEvent.class, lykrast.defiledlands.common.init.ModSounds::registerSoundEvents);
          lykrast.defiledlands.common.potion.PotionHooks.register(MinecraftForge.EVENT_BUS);
          lykrast.defiledlands.common.util.RavagingDropHandler.register(MinecraftForge.EVENT_BUS);
       } else if (event instanceof FMLPreInitializationEvent) {

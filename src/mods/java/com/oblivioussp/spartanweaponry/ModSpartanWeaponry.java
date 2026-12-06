@@ -70,12 +70,13 @@ public class ModSpartanWeaponry {
             com.oblivioussp.spartanweaponry.event.EventHandlerClient.register(MinecraftForge.EVENT_BUS);
          }
          com.oblivioussp.spartanweaponry.event.EventHandlerCommon.register(MinecraftForge.EVENT_BUS);
-         com.oblivioussp.spartanweaponry.init.EnchantmentRegistrySW.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.enchantment.Enchantment.class, com.oblivioussp.spartanweaponry.init.EnchantmentRegistrySW::register);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.MissingMappings.class, net.minecraft.enchantment.Enchantment.class, com.oblivioussp.spartanweaponry.init.EnchantmentRegistrySW::remapToNewValues);
          com.oblivioussp.spartanweaponry.init.EntityRegistrySW.register(MinecraftForge.EVENT_BUS);
-         com.oblivioussp.spartanweaponry.init.ItemRegistrySW.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.item.Item.class, com.oblivioussp.spartanweaponry.init.ItemRegistrySW::registerItems);
          com.oblivioussp.spartanweaponry.init.ModelRenderRegistry.register(MinecraftForge.EVENT_BUS);
          com.oblivioussp.spartanweaponry.init.RecipeRegistry.register(MinecraftForge.EVENT_BUS);
-         com.oblivioussp.spartanweaponry.init.SoundRegistry.register(MinecraftForge.EVENT_BUS);
+         MinecraftForge.EVENT_BUS.registerGeneric(net.minecraftforge.event.RegistryEvent.Register.class, net.minecraft.util.SoundEvent.class, com.oblivioussp.spartanweaponry.init.SoundRegistry::registerSounds);
       } else if (event instanceof FMLPreInitializationEvent) {
          ModSpartanWeaponry.preInit((FMLPreInitializationEvent)event);
       } else if (event instanceof FMLInitializationEvent) {
