@@ -16,6 +16,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent.Register;
 import net.minecraftforge.fml.client.registry.IRenderFactory;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import net.minecraftforge.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -26,6 +28,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
+import snownee.snow.compat.FBPHack;
 
 @Mod(
    modid = "snowrealmagic",
@@ -56,6 +59,9 @@ public class SnowRealMagic {
 
    public SnowRealMagic() {
       SnowGenerator.register(MinecraftForge.TERRAIN_GEN_BUS);
+      if (FMLCommonHandler.instance().getSide().isClient() && Loader.isModLoaded("fbp")) {
+         (new FBPHack()).register(MinecraftForge.EVENT_BUS);
+      }
 
    }
 
