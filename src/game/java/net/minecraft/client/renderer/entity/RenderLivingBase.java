@@ -27,7 +27,7 @@ public abstract class RenderLivingBase<T extends EntityLivingBase> extends Rende
     private static final Logger LOGGER = LogManager.getLogger();
     private static final DynamicTexture TEXTURE_BRIGHTNESS = new DynamicTexture(16, 16);
     protected ModelBase mainModel;
-    protected List<LayerRenderer<T>> layerRenderers = Lists.<LayerRenderer<T>>newArrayList();
+    public List<LayerRenderer<T>> layerRenderers = Lists.<LayerRenderer<T>>newArrayList();
     protected boolean renderMarker;
 
     public static float NAME_TAG_RANGE = 64.0f;

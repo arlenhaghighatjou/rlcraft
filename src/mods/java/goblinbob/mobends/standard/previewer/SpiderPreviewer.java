@@ -27,9 +27,9 @@ public class SpiderPreviewer implements IPreviewer<SpiderData> {
          }
       }
 
+      float ticks = DataUpdateHandler.getTicks();
       switch(var4) {
       case 0:
-         float ticks = DataUpdateHandler.getTicks();
          float JUMP_DURATION = 10.0F;
          float WAIT_DURATION = 10.0F;
          float TOTAL_DURATION = 20.0F;
@@ -46,7 +46,6 @@ public class SpiderPreviewer implements IPreviewer<SpiderData> {
          data.overrideStillness(true);
          break;
       case 1:
-         float ticks = DataUpdateHandler.getTicks();
          EntitySpider var10000 = (EntitySpider)data.getEntity();
          var10000.posZ += (double)(DataUpdateHandler.ticksPerFrame * 0.1F);
          ((EntitySpider)data.getEntity()).prevPosZ = ((EntitySpider)data.getEntity()).posZ;

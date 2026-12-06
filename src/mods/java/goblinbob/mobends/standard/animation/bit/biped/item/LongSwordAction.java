@@ -23,7 +23,7 @@ public class LongSwordAction extends AnimationBit<BipedEntityData<?>> {
       this.handSide = handSide;
 
       try {
-         this.animatorTemplate = (AnimatorTemplate)GsonResources.get(LONG_SWORD_ANIMATOR, AnimatorTemplate.class);
+         this.animatorTemplate = GsonResources.getAnimatorTemplate(LONG_SWORD_ANIMATOR);
          this.kumoAnimatorState = new KumoAnimatorState<BipedEntityData<?>>(this.animatorTemplate, (key) -> {
             try {
                return AnimationLoader.loadFromPath(key);

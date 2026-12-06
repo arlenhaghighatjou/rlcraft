@@ -2,10 +2,9 @@ package goblinbob.mobends.core.client.gui.elements;
 
 import goblinbob.mobends.core.client.gui.GuiBendsMenu;
 import goblinbob.mobends.core.util.Draw;
-import net.minecraft.client.Minecraft;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
+import net.minecraft.client.Minecraft;
 
 public class GuiIconButton {
    public static final int WIDTH = 20;
@@ -40,7 +39,7 @@ public class GuiIconButton {
       Minecraft.getMinecraft().getTextureManager().bindTexture(GuiBendsMenu.ICONS_TEXTURE);
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       GlStateManager.enableAlpha();
-      GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+      GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
       Draw.texturedModalRect(this.x, this.y, 88, bgTextureY, 20, 20);
       Draw.texturedModalRect(this.x + 10 - this.iconWidth / 2, this.y + 10 - this.iconHeight / 2, this.iconU, this.iconV, this.iconWidth, this.iconHeight);
    }

@@ -29,8 +29,8 @@ public abstract class Core<T extends CoreConfig> {
 
    public void preInit(FMLPreInitializationEvent event) {
       this.networkWrapper = NetworkRegistry.INSTANCE.newSimpleChannel("mobends");
-      this.networkWrapper.registerMessage(MessageConfigRequest.Handler.class, MessageConfigRequest.class, 0, Side.SERVER);
-      this.networkWrapper.registerMessage(MessageConfigResponse.Handler.class, MessageConfigResponse.class, 1, Side.CLIENT);
+      this.networkWrapper.registerMessage(new MessageConfigRequest.Handler(), MessageConfigRequest.class, MessageConfigRequest::new, 0, Side.SERVER);
+      this.networkWrapper.registerMessage(new MessageConfigResponse.Handler(), MessageConfigResponse.class, MessageConfigResponse::new, 1, Side.CLIENT);
 
       for(IModule module : this.modules) {
          module.preInit(event);

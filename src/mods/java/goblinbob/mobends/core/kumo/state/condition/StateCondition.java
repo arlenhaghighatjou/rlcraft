@@ -1,6 +1,8 @@
 package goblinbob.mobends.core.kumo.state.condition;
 
+import com.google.gson.JsonObject;
 import goblinbob.mobends.core.data.EntityData;
+import goblinbob.mobends.core.kumo.KumoSerializer;
 import goblinbob.mobends.core.kumo.state.template.MalformedKumoTemplateException;
 import goblinbob.mobends.core.kumo.state.template.TriggerConditionTemplate;
 
@@ -48,6 +50,13 @@ public class StateCondition implements ITriggerCondition {
       public StateCondition.State state;
 
       public Template() {
+      }
+
+      public static StateCondition.Template read(JsonObject json) {
+         StateCondition.Template template = new StateCondition.Template();
+         template.type = KumoSerializer.readString(json, "type", (String)null);
+         template.state = KumoSerializer.readEnum(json, "state", StateCondition.State.values(), (StateCondition.State)null);
+         return template;
       }
    }
 }

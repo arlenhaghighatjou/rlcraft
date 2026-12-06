@@ -115,14 +115,15 @@ public abstract class GuiScrollPanel extends GuiElement {
       GlStateManager.pushMatrix();
       GlStateManager.translate(this.getViewX(), this.getViewY(), 0.0F);
       this.drawBackground(partialTicks);
-      GlStateManager.pushMatrix();
-      GlStateManager.translate(0.0F, -scroll, 0.0F);
+      UIScissorHelper.INSTANCE.setOrigin((int)this.getAbsoluteX(), (int)this.getAbsoluteY());
       UIScissorHelper.INSTANCE.setUIBounds((int)this.getAbsoluteX(), (int)this.getAbsoluteY(), this.width - this.scrollBarWidth, this.height);
       UIScissorHelper.INSTANCE.enable();
+      GlStateManager.pushMatrix();
+      GlStateManager.translate(0.0F, -scroll, 0.0F);
       this.drawChildren(partialTicks);
       this.drawContent(partialTicks);
-      UIScissorHelper.INSTANCE.disable();
       GlStateManager.popMatrix();
+      UIScissorHelper.INSTANCE.disable();
       this.drawForeground(partialTicks);
       GlStateManager.popMatrix();
    }

@@ -23,7 +23,7 @@ public class ClientProxy extends CommonProxy {
    }
 
    public void init() {
-      MinecraftForge.EVENT_BUS.register(new RenderingEventHandler());
+      (new RenderingEventHandler()).register(MinecraftForge.EVENT_BUS);
       AddonHelper.registerAddon("mobends", new DefaultAddon());
    }
 

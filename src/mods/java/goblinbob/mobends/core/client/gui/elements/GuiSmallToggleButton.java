@@ -1,10 +1,10 @@
 package goblinbob.mobends.core.client.gui.elements;
 
 import goblinbob.mobends.core.util.Draw;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.OpenGlHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.util.ResourceLocation;
 
 public class GuiSmallToggleButton {
@@ -35,7 +35,7 @@ public class GuiSmallToggleButton {
       mc.getTextureManager().bindTexture(BUTTON_TEXTURES);
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       GlStateManager.enableBlend();
-      OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+      GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
       GlStateManager.blendFunc(770, 771);
       int k = this.hovered ? 1 : 0;
       GlStateManager.pushMatrix();

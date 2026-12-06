@@ -1,5 +1,7 @@
 package goblinbob.mobends.core.kumo.state.condition;
 
+import com.google.gson.JsonObject;
+import goblinbob.mobends.core.kumo.KumoSerializer;
 import goblinbob.mobends.core.kumo.state.template.TriggerConditionTemplate;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -31,6 +33,14 @@ public class EquipmentNameCondition implements ITriggerCondition {
       public EntityEquipmentSlot slot;
 
       public Template() {
+      }
+
+      public static EquipmentNameCondition.Template read(JsonObject json) {
+         EquipmentNameCondition.Template template = new EquipmentNameCondition.Template();
+         template.type = KumoSerializer.readString(json, "type", (String)null);
+         template.namePattern = KumoSerializer.readString(json, "namePattern", (String)null);
+         template.slot = KumoSerializer.readEnum(json, "slot", EntityEquipmentSlot.values(), (EntityEquipmentSlot)null);
+         return template;
       }
    }
 }

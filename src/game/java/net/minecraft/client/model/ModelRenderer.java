@@ -14,23 +14,23 @@ public class ModelRenderer
 {
     public float textureWidth;
     public float textureHeight;
-    private int textureOffsetX;
-    private int textureOffsetY;
+    public int textureOffsetX;
+    public int textureOffsetY;
     public float rotationPointX;
     public float rotationPointY;
     public float rotationPointZ;
     public float rotateAngleX;
     public float rotateAngleY;
     public float rotateAngleZ;
-    private boolean compiled;
-    private int displayList;
+    public boolean compiled;
+    public int displayList;
     public boolean mirror;
     public boolean showModel;
     public boolean isHidden;
     public List<ModelBox> cubeList;
     public List<ModelRenderer> childModels;
     public final String boxName;
-    private final ModelBase baseModel;
+    public final ModelBase baseModel;
     public float offsetX;
     public float offsetY;
     public float offsetZ;

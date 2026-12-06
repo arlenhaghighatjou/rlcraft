@@ -1,11 +1,11 @@
 package goblinbob.mobends.core.client.gui.elements;
 
 import goblinbob.mobends.core.util.Draw;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.OpenGlHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
-import net.lax1dude.eaglercraft.v1_8.opengl.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
-import org.lwjgl.opengl.GL11;
 
 public class GuiToggleButton {
    protected static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation("textures/gui/widgets.png");
@@ -38,25 +38,25 @@ public class GuiToggleButton {
       Minecraft mc = Minecraft.getMinecraft();
       FontRenderer fontRenderer = mc.fontRenderer;
       mc.getTextureManager().bindTexture(BUTTON_TEXTURES);
-      GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-      GL11.glEnable(3042);
-      OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-      GL11.glBlendFunc(770, 771);
+      GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+      GlStateManager.enableBlend();
+      GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+      GlStateManager.blendFunc(770, 771);
       int k = this.hovered ? 1 : 0;
-      GL11.glPushMatrix();
+      GlStateManager.pushMatrix();
       Draw.texturedModalRect(this.x, this.y, 0, 66 + k * 20, (this.labelWidth + 30) / 2, 20);
       Draw.texturedModalRect(this.x + this.labelWidth / 2, this.y, 200 - (this.labelWidth + 30) / 2, 66 + k * 20, (this.labelWidth + 30) / 2, 20);
-      GL11.glPopMatrix();
-      GL11.glPushMatrix();
+      GlStateManager.popMatrix();
+      GlStateManager.pushMatrix();
       if (this.toggleState) {
-         GL11.glColor3f(0.3F, 1.0F, 0.5F);
+         GlStateManager.color(0.3F, 1.0F, 0.5F);
       } else {
-         GL11.glColor3f(1.0F, 0.3F, 0.3F);
+         GlStateManager.color(1.0F, 0.3F, 0.3F);
       }
 
       Draw.texturedModalRect(this.x + this.labelWidth, this.y, 0, 66 + k * 20, 15, 20);
       Draw.texturedModalRect(this.x + this.labelWidth + 15, this.y, 185, 66 + k * 20, 15, 20);
-      GL11.glPopMatrix();
+      GlStateManager.popMatrix();
       int l = 14737632;
       if (!this.enabled) {
          l = 10526880;
@@ -68,7 +68,7 @@ public class GuiToggleButton {
       int textWidth = fontRenderer.getStringWidth(stateText);
       fontRenderer.drawString(stateText, this.x + this.labelWidth - textWidth / 2 + 15, this.y + 6, l);
       fontRenderer.drawString(this.title, this.x + 10, this.y + 6, l);
-      GL11.glBlendFunc(770, 771);
+      GlStateManager.blendFunc(770, 771);
    }
 
    public void setToggleState(boolean state) {

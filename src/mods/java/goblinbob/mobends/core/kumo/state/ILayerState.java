@@ -6,6 +6,7 @@ import goblinbob.mobends.core.kumo.state.template.DriverLayerTemplate;
 import goblinbob.mobends.core.kumo.state.template.LayerTemplate;
 import goblinbob.mobends.core.kumo.state.template.MalformedKumoTemplateException;
 import goblinbob.mobends.core.kumo.state.template.keyframe.KeyframeLayerTemplate;
+import net.lax1dude.eaglercraft.v1_8.HString;
 
 public interface ILayerState {
    void start(IKumoContext var1);
@@ -19,7 +20,7 @@ public interface ILayerState {
       case DRIVER:
          return new DriverLayerState((DriverLayerTemplate)template);
       default:
-         Core.LOG.warning(String.format("Unknown layer type was specified in state template: %d", template.getLayerType().ordinal()));
+         Core.LOG.warning(HString.format("Unknown layer type was specified in state template: %d", template.getLayerType().ordinal()));
          return null;
       }
    }

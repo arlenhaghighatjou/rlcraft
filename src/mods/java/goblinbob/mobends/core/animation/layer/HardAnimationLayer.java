@@ -12,7 +12,7 @@ public class HardAnimationLayer<T extends EntityData<?>> extends AnimationLayer<
 
    public void playBit(AnimationBit<? extends T> bit, T entityData) {
       this.previousBit = this.performedBit;
-      this.performedBit = bit;
+      this.performedBit = (AnimationBit<T>)bit;
       this.performedBit.setupForPlay(this, entityData);
    }
 

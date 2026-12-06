@@ -24,16 +24,29 @@ public @interface Provider {
    }
 
    public abstract static class ProviderType {
+      private final String modId;
+      private final short priority;
+
       public ProviderType() {
+         this("", (short)-32768);
+      }
+
+      public ProviderType(@Nonnull String modId) {
+         this(modId, (short)-32768);
+      }
+
+      public ProviderType(@Nonnull String modId, short priority) {
+         this.modId = modId;
+         this.priority = priority;
       }
 
       @Nonnull
       public final String getModId() {
-         return this.getClass().isAnnotationPresent(Provider.class) ? ((Provider)this.getClass().getAnnotation(Provider.class)).value() : "";
+         return this.modId;
       }
 
       public final short getPriority() {
-         return this.getClass().isAnnotationPresent(Provider.class) ? ((Provider)this.getClass().getAnnotation(Provider.class)).priority() : -32768;
+         return this.priority;
       }
    }
 }

@@ -1,19 +1,17 @@
 package goblinbob.mobends.core.client;
 
 import goblinbob.mobends.core.util.IColorRead;
-import java.nio.ByteBuffer;
-import java.util.List;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
+import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.vertex.VertexBuffer;
 import net.lax1dude.eaglercraft.v1_8.opengl.VertexFormat;
-import net.minecraft.client.renderer.vertex.VertexFormatElement;
-import net.minecraft.client.renderer.vertex.VertexFormatElement.EnumUsage;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldVertexBufferUploader;
+import net.minecraft.client.renderer.GLAllocation;
 
 public class Mesh {
    private VertexFormat vertexFormat;
    private WorldRenderer bufferBuilder;
-   private VertexBuffer buffer;
+   private int displayList = -1;
 
    public Mesh(VertexFormat vertexFormat, int maxVertices) {
       this.vertexFormat = vertexFormat;
@@ -26,8 +24,17 @@ public class Mesh {
 
    public void finishDrawing() {
       this.bufferBuilder.finishDrawing();
-      this.buffer = new VertexBuffer(this.vertexFormat);
-      this.buffer.bufferData(this.bufferBuilder.getByteBuffer());
+      if (this.displayList != -1) {
+         GLAllocation.deleteDisplayLists(this.displayList);
+         this.displayList = -1;
+      }
+
+      if (this.bufferBuilder.getVertexCount() > 0) {
+         this.displayList = GLAllocation.generateDisplayLists();
+         EaglercraftGPU.glNewList(this.displayList, 4864);
+         WorldVertexBufferUploader.func_181679_a(this.bufferBuilder);
+         EaglercraftGPU.glEndList();
+      }
    }
 
    public Mesh pos(double x, double y, double z) {
@@ -55,27 +62,9 @@ public class Mesh {
    }
 
    public void display() {
-      if (this.bufferBuilder.getVertexCount() > 0) {
-         int i = this.vertexFormat.getNextOffset();
-         ByteBuffer bytebuffer = this.bufferBuilder.getByteBuffer();
-         List<VertexFormatElement> list = this.vertexFormat.getElements();
-
-         for(int j = 0; j < list.size(); ++j) {
-            VertexFormatElement vertexformatelement = (VertexFormatElement)list.get(j);
-            EnumUsage usage = vertexformatelement.getUsage();
-            bytebuffer.position(this.vertexFormat.getOffset(j));
-            usage.preDraw(this.vertexFormat, j, i, bytebuffer);
-         }
-
-         GlStateManager.glDrawArrays(this.bufferBuilder.getDrawMode(), 0, this.bufferBuilder.getVertexCount());
-         int i1 = 0;
-
-         for(int j1 = list.size(); i1 < j1; ++i1) {
-            VertexFormatElement vertexformatelement1 = (VertexFormatElement)list.get(i1);
-            vertexformatelement1.getUsage().postDraw(this.vertexFormat, i1, i, bytebuffer);
-         }
+      if (this.displayList != -1) {
+         GlStateManager.callList(this.displayList);
       }
-
    }
 
    public WorldRenderer getBufferBuilder() {

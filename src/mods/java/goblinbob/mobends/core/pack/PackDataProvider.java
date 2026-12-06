@@ -1,21 +1,20 @@
 package goblinbob.mobends.core.pack;
 
+import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
-import com.google.gson.stream.JsonReader;
 import goblinbob.mobends.core.animation.keyframe.AnimationLoader;
-import goblinbob.mobends.core.kumo.KumoSerializer;
 import goblinbob.mobends.core.kumo.state.IKumoValidationContext;
 import goblinbob.mobends.core.kumo.state.template.AnimatorTemplate;
 import goblinbob.mobends.core.kumo.state.template.LayerTemplate;
 import goblinbob.mobends.core.kumo.state.template.MalformedKumoTemplateException;
-import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import net.lax1dude.eaglercraft.v1_8.HString;
+import net.lax1dude.eaglercraft.v1_8.internal.vfs2.VFile2;
 
 public class PackDataProvider {
    public static final PackDataProvider INSTANCE = new PackDataProvider();
@@ -51,19 +50,19 @@ public class PackDataProvider {
          return (BendsPackData)this.dataMap.get(bendsPack);
       } else if (bendsPack instanceof LocalBendsPack) {
          try {
-            File file = PackManager.INSTANCE.getDataFileForPack(bendsPack.getKey());
-            JsonReader fileReader = new JsonReader(new FileReader(file));
-            BendsPackData data = (BendsPackData)KumoSerializer.INSTANCE.gson.fromJson(fileReader, BendsPackData.class);
-            fileReader.close();
+            VFile2 file = PackManager.INSTANCE.getDataFileForPack(bendsPack.getKey());
+            String json = file.getAllChars();
+            BendsPackData data = json == null ? null : BendsPackData.read(JsonParser.parseString(json).getAsJsonObject());
+            if (data == null) {
+               throw new InvalidPackFormatException(bendsPack.getDisplayName(), HString.format("Data for pack '%s' couldn't be fetched", bendsPack.getKey()));
+            }
+
             this.validatePackData(data);
             this.dataMap.put(bendsPack, data);
             return data;
-         } catch (IOException var5) {
-            var5.printStackTrace();
-            throw new InvalidPackFormatException(bendsPack.getDisplayName(), String.format("Data for pack '%s' couldn't be fetched", bendsPack.getKey()));
          } catch (MalformedKumoTemplateException | JsonSyntaxException var6) {
             var6.printStackTrace();
-            throw new InvalidPackFormatException(bendsPack.getDisplayName(), String.format("The '%s' pack isn't in a correct format.", bendsPack.getKey()));
+            throw new InvalidPackFormatException(bendsPack.getDisplayName(), HString.format("The '%s' pack isn't in a correct format.", bendsPack.getKey()));
          }
       } else {
          return null;

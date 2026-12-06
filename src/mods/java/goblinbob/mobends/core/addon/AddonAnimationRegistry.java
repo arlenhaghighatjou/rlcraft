@@ -1,5 +1,6 @@
 package goblinbob.mobends.core.addon;
 
+import com.google.gson.JsonObject;
 import goblinbob.mobends.core.bender.DefaultEntityBender;
 import goblinbob.mobends.core.bender.EntityBender;
 import goblinbob.mobends.core.bender.EntityBenderRegistry;
@@ -13,6 +14,8 @@ import goblinbob.mobends.core.kumo.state.condition.ITriggerConditionFactory;
 import goblinbob.mobends.core.kumo.state.condition.TriggerConditionRegistry;
 import goblinbob.mobends.core.kumo.state.template.TriggerConditionTemplate;
 import goblinbob.mobends.core.mutators.IMutatorFactory;
+import java.util.function.Function;
+import net.lax1dude.eaglercraft.v1_8.HString;
 import net.minecraft.entity.EntityLivingBase;
 
 public class AddonAnimationRegistry {
@@ -50,12 +53,12 @@ public class AddonAnimationRegistry {
       }
    }
 
-   public <T extends TriggerConditionTemplate> void registerTriggerCondition(String key, ITriggerConditionFactory<?, T> factory, Class<T> templateType) {
-      TriggerConditionRegistry.instance.register(String.format("%s:%s", this.modId, key), factory, templateType);
+   public <T extends TriggerConditionTemplate> void registerTriggerCondition(String key, ITriggerConditionFactory<?, T> factory, Function<JsonObject, T> templateReader) {
+      TriggerConditionRegistry.instance.register(HString.format("%s:%s", this.modId, key), factory, templateReader);
    }
 
    public void registerTriggerCondition(String key, ITriggerCondition condition) {
-      TriggerConditionRegistry.instance.register(String.format("%s:%s", this.modId, key), condition);
+      TriggerConditionRegistry.instance.register(HString.format("%s:%s", this.modId, key), condition);
    }
 
    public void registerAnimationEditor(IAnimationEditor editor) {

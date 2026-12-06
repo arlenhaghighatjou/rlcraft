@@ -10,18 +10,19 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import net.lax1dude.eaglercraft.v1_8.HString;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.common.config.Config;
-import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.common.config.Config.Ignore;
 import net.minecraftforge.common.config.Config.LangKey;
 import net.minecraftforge.common.config.Config.Type;
+import net.minecraftforge.common.config.Config;
+import net.minecraftforge.common.config.ConfigEntry;
+import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 
 @Config(
    modid = "mobends"
@@ -68,7 +69,7 @@ public class ModConfig {
                try {
                   entries.addFirst(ModConfig.ItemClassificationEntry.parse(rawEntry, parseFunction));
                } catch (MalformedConfigException var8) {
-                  ErrorReporter.showErrorToPlayer(String.format("Invalid configuration! %s", var8.getMessage()));
+                  ErrorReporter.showErrorToPlayer(HString.format("Invalid configuration! %s", var8.getMessage()));
                }
             }
          }
@@ -155,14 +156,14 @@ public class ModConfig {
       caches = Arrays.asList(keepArmorAsVanillaCache = new HashMap(), keepEntityAsVanillaCache = new HashMap(), itemUseClassificationCache = new HashMap(), itemAttackClassificationCache = new HashMap());
    }
 
-   @EventBusSubscriber(
-      modid = "mobends"
-   )
-   private static class EventHandler {
+   public static class EventHandler {
       private EventHandler() {
       }
 
-      @SubscribeEvent
+      public static void register(EventBus bus) {
+         bus.register(OnConfigChangedEvent.class, EventHandler::onConfigChanged);
+      }
+
       public static void onConfigChanged(OnConfigChangedEvent event) {
          if (event.getModID().equals("mobends")) {
             ConfigManager.sync("mobends", Type.INSTANCE);
@@ -193,7 +194,7 @@ public class ModConfig {
       public static <T> ModConfig.ItemClassificationEntry<T> parse(String encoded, Function<String, T> parsingFunction) {
          int indexOfEquals = encoded.indexOf("=");
          if (indexOfEquals == -1) {
-            throw new IllegalArgumentException(String.format("No equals sign found in the item classification entry: %s", encoded));
+            throw new IllegalArgumentException(HString.format("No equals sign found in the item classification entry: %s", encoded));
          } else {
             String pattern = encoded.substring(0, indexOfEquals);
             String encodedActionType = encoded.substring(indexOfEquals + 1).toUpperCase();
@@ -202,9 +203,20 @@ public class ModConfig {
                T actionType = (T)parsingFunction.apply(encodedActionType);
                return new ModConfig.ItemClassificationEntry<T>(pattern, actionType);
             } catch (IllegalArgumentException var6) {
-               throw new MalformedConfigException(String.format("Unknown action type: %s", encodedActionType), var6);
+               throw new MalformedConfigException(HString.format("Unknown action type: %s", encodedActionType), var6);
             }
          }
       }
+   }
+
+   public static void register() {
+      ConfigManager.register("mobends", "", "general", null,
+         ConfigEntry.value("showArrowTrails", boolean.class, () -> ModConfig.showArrowTrails, v -> ModConfig.showArrowTrails = (Boolean)v).langKey("mobends.config.show_arrow_trails"),
+         ConfigEntry.value("showSwordTrail", boolean.class, () -> ModConfig.showSwordTrail, v -> ModConfig.showSwordTrail = (Boolean)v).langKey("mobends.config.show_sword_trails"),
+         ConfigEntry.value("performSpinAttack", boolean.class, () -> ModConfig.performSpinAttack, v -> ModConfig.performSpinAttack = (Boolean)v).langKey("mobends.config.perform_spin_attack"),
+         ConfigEntry.value("itemUseClassifications", String[].class, () -> ModConfig.itemUseClassifications, v -> ModConfig.itemUseClassifications = (String[])v).langKey("mobends.config.item_use_classifications"),
+         ConfigEntry.value("itemAttackClassifications", String[].class, () -> ModConfig.itemAttackClassifications, v -> ModConfig.itemAttackClassifications = (String[])v).langKey("mobends.config.item_attack_classifications"),
+         ConfigEntry.value("keepArmorAsVanilla", String[].class, () -> ModConfig.keepArmorAsVanilla, v -> ModConfig.keepArmorAsVanilla = (String[])v).langKey("mobends.config.keep_armor_as_vanilla"),
+         ConfigEntry.value("keepEntityAsVanilla", String[].class, () -> ModConfig.keepEntityAsVanilla, v -> ModConfig.keepEntityAsVanilla = (String[])v).langKey("mobends.config.keep_entity_as_vanilla"));
    }
 }

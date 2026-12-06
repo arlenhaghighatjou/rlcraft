@@ -5,6 +5,7 @@ import goblinbob.mobends.core.kumo.state.condition.TriggerConditionRegistry;
 import goblinbob.mobends.core.kumo.state.template.MalformedKumoTemplateException;
 import goblinbob.mobends.core.kumo.state.template.keyframe.ConnectionTemplate;
 import java.util.List;
+import net.lax1dude.eaglercraft.v1_8.HString;
 
 public class ConnectionState {
    public final INodeState targetNode;
@@ -25,7 +26,7 @@ public class ConnectionState {
       try {
          node = (INodeState)nodes.get(template.targetNodeIndex);
       } catch (IndexOutOfBoundsException var4) {
-         throw new MalformedKumoTemplateException(String.format("A connection to node at index: %d was specified, which doesn't exist.", template.targetNodeIndex));
+         throw new MalformedKumoTemplateException(HString.format("A connection to node at index: %d was specified, which doesn't exist.", template.targetNodeIndex));
       }
 
       if (template.triggerCondition == null) {

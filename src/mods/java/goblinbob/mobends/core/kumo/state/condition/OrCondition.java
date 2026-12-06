@@ -1,5 +1,7 @@
 package goblinbob.mobends.core.kumo.state.condition;
 
+import com.google.gson.JsonObject;
+import goblinbob.mobends.core.kumo.KumoSerializer;
 import goblinbob.mobends.core.kumo.state.template.MalformedKumoTemplateException;
 import goblinbob.mobends.core.kumo.state.template.TriggerConditionTemplate;
 import java.util.LinkedList;
@@ -31,6 +33,13 @@ public class OrCondition implements ITriggerCondition {
       public List<TriggerConditionTemplate> conditions;
 
       public Template() {
+      }
+
+      public static OrCondition.Template read(JsonObject json) {
+         OrCondition.Template template = new OrCondition.Template();
+         template.type = KumoSerializer.readString(json, "type", (String)null);
+         template.conditions = KumoSerializer.readList(json, "conditions", TriggerConditionRegistry.instance::readTemplate);
+         return template;
       }
    }
 }

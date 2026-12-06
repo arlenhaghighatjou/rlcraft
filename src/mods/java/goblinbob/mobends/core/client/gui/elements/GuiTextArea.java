@@ -2,13 +2,12 @@ package goblinbob.mobends.core.client.gui.elements;
 
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.GlStateManager.LogicOp;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.math.MathHelper;
@@ -407,7 +406,7 @@ public class GuiTextArea extends Gui {
       GlStateManager.color(0.0F, 0.0F, 255.0F, 255.0F);
       GlStateManager.disableTexture2D();
       GlStateManager.enableColorLogic();
-      GlStateManager.colorLogicOp(LogicOp.OR_REVERSE);
+      GlStateManager.colorLogicOp(5387);
       vertexbuffer.begin(7, DefaultVertexFormats.POSITION);
       vertexbuffer.pos((double)startX, (double)endY, 0.0D).endVertex();
       vertexbuffer.pos((double)endX, (double)endY, 0.0D).endVertex();

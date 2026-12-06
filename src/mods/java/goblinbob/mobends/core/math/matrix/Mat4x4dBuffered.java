@@ -1,10 +1,8 @@
 package goblinbob.mobends.core.math.matrix;
 
-import java.nio.FloatBuffer;
-import org.lwjgl.BufferUtils;
 
 public class Mat4x4dBuffered extends Mat4x4d {
-   private final FloatBuffer buffer = BufferUtils.createFloatBuffer(16);
+   private final float[] buffer = new float[16];
 
    public Mat4x4dBuffered() {
    }
@@ -13,7 +11,7 @@ public class Mat4x4dBuffered extends Mat4x4d {
       MatrixUtils.matToGlMatrix(this, this.buffer);
    }
 
-   public FloatBuffer getBuffer() {
+   public float[] getBuffer() {
       return this.buffer;
    }
 }

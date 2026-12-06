@@ -14,7 +14,7 @@ public class ZombieVillagerMutator extends ZombieMutatorBase<ZombieVillagerData,
 
    public void storeVanillaModel(ModelZombieVillager model) {
       ModelZombieVillager vanillaModel = new ModelZombieVillager(0.0F, 0.0F, this.halfTexture);
-      this.vanillaModel = (M)vanillaModel;
+      this.vanillaModel = vanillaModel;
       super.storeVanillaModel(model);
    }
 

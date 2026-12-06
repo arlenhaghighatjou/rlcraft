@@ -38,7 +38,7 @@ public class WolfMutator extends Mutator<WolfData, EntityWolf, ModelWolf> {
    }
 
    public void storeVanillaModel(ModelWolf model) {
-      this.vanillaModel = (M)(new ModelWolf());
+      this.vanillaModel = new ModelWolf();
       ((ModelWolf)this.vanillaModel).wolfHeadMain = model.wolfHeadMain;
       ((ModelWolf)this.vanillaModel).wolfBody = model.wolfBody;
       ((ModelWolf)this.vanillaModel).wolfLeg1 = model.wolfLeg1;

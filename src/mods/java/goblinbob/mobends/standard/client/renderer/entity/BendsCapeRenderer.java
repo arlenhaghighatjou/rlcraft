@@ -1,11 +1,12 @@
 package goblinbob.mobends.standard.client.renderer.entity;
 
 import goblinbob.mobends.standard.data.PlayerData;
+import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.model.PositionTextureVertex;
 import net.minecraft.client.model.TexturedQuad;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.renderer.GLAllocation;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
@@ -155,15 +156,15 @@ public class BendsCapeRenderer {
       }
 
       private void compileDisplayList(float scale) {
-         this.displayList = GLAllocation.generateDisplayLists(1);
-         GlStateManager.glNewList(this.displayList, 4864);
+         this.displayList = GLAllocation.generateDisplayLists();
+         EaglercraftGPU.glNewList(this.displayList, 4864);
          WorldRenderer bufferbuilder = Tessellator.getInstance().getBuffer();
 
          for(TexturedQuad texturedquad : this.quadList) {
             texturedquad.draw(bufferbuilder, scale);
          }
 
-         GlStateManager.glEndList();
+         EaglercraftGPU.glEndList();
          this.compiled = true;
       }
    }

@@ -1,12 +1,10 @@
 package goblinbob.mobends.core.util;
 
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import org.lwjgl.opengl.GL11;
 
 public class Draw {
    public Draw() {
@@ -21,7 +19,7 @@ public class Draw {
       WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.disableTexture2D();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
       GlStateManager.color(red, green, blue, alpha);
       vertexbuffer.begin(7, DefaultVertexFormats.POSITION);
       vertexbuffer.pos((double)left, (double)top + (double)height, 0.0D).endVertex();
@@ -38,7 +36,7 @@ public class Draw {
       WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.disableTexture2D();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
       vertexbuffer.begin(7, DefaultVertexFormats.POSITION);
       vertexbuffer.pos((double)left, (double)top + (double)height, 0.0D).endVertex();
       vertexbuffer.pos((double)left + (double)width, (double)top + (double)height, 0.0D).endVertex();
@@ -59,49 +57,38 @@ public class Draw {
    }
 
    public static void rectangleHorizontalGradient(float x, float y, float w, float h, IColorRead color0, IColorRead color1) {
+      Tessellator tessellator = Tessellator.getInstance();
+      WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.blendFunc(770, 771);
-      GL11.glHint(3152, 4354);
       GlStateManager.shadeModel(7425);
       GlStateManager.disableTexture2D();
-      GlStateManager.glBegin(7);
-      GlStateManager.color(color0.getR(), color0.getG(), color0.getB(), color0.getA());
-      GlStateManager.glTexCoord2f(0.0F, 0.0F);
-      GlStateManager.glVertex3f(x + 0.0F, y + 0.0F, 0.0F);
-      GlStateManager.glTexCoord2f(0.0F, 1.0F);
-      GlStateManager.glVertex3f(x + 0.0F, y + h, 0.0F);
-      GlStateManager.color(color1.getR(), color1.getG(), color1.getB(), color1.getA());
-      GlStateManager.glTexCoord2f(1.0F, 1.0F);
-      GlStateManager.glVertex3f(x + w, y + h, 0.0F);
-      GlStateManager.glTexCoord2f(1.0F, 0.0F);
-      GlStateManager.glVertex3f(x + w, y + 0.0F, 0.0F);
-      GlStateManager.glEnd();
+      vertexbuffer.begin(7, DefaultVertexFormats.POSITION_COLOR);
+      vertexbuffer.pos((double)x, (double)y, 0.0D).color(color0.getR(), color0.getG(), color0.getB(), color0.getA()).endVertex();
+      vertexbuffer.pos((double)x, (double)(y + h), 0.0D).color(color0.getR(), color0.getG(), color0.getB(), color0.getA()).endVertex();
+      vertexbuffer.pos((double)(x + w), (double)(y + h), 0.0D).color(color1.getR(), color1.getG(), color1.getB(), color1.getA()).endVertex();
+      vertexbuffer.pos((double)(x + w), (double)y, 0.0D).color(color1.getR(), color1.getG(), color1.getB(), color1.getA()).endVertex();
+      tessellator.draw();
       GlStateManager.enableTexture2D();
    }
 
    public static void rectangleVerticalGradient(float x, float y, float w, float h, IColorRead color0, IColorRead color1) {
+      Tessellator tessellator = Tessellator.getInstance();
+      WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.blendFunc(770, 771);
-      GL11.glHint(3152, 4354);
       GlStateManager.shadeModel(7425);
       GlStateManager.disableTexture2D();
-      GlStateManager.glBegin(7);
-      GlStateManager.color(color0.getR(), color0.getG(), color0.getB(), color0.getA());
-      GlStateManager.glTexCoord2f(1.0F, 0.0F);
-      GlStateManager.glVertex3f(x + w, y + 0.0F, 0.0F);
-      GlStateManager.glTexCoord2f(0.0F, 0.0F);
-      GlStateManager.glVertex3f(x + 0.0F, y + 0.0F, 0.0F);
-      GlStateManager.color(color1.getR(), color1.getG(), color1.getB(), color1.getA());
-      GlStateManager.glTexCoord2f(0.0F, 1.0F);
-      GlStateManager.glVertex3f(x + 0.0F, y + h, 0.0F);
-      GlStateManager.glTexCoord2f(1.0F, 1.0F);
-      GlStateManager.glVertex3f(x + w, y + h, 0.0F);
-      GlStateManager.glEnd();
+      vertexbuffer.begin(7, DefaultVertexFormats.POSITION_COLOR);
+      vertexbuffer.pos((double)(x + w), (double)y, 0.0D).color(color0.getR(), color0.getG(), color0.getB(), color0.getA()).endVertex();
+      vertexbuffer.pos((double)x, (double)y, 0.0D).color(color0.getR(), color0.getG(), color0.getB(), color0.getA()).endVertex();
+      vertexbuffer.pos((double)x, (double)(y + h), 0.0D).color(color1.getR(), color1.getG(), color1.getB(), color1.getA()).endVertex();
+      vertexbuffer.pos((double)(x + w), (double)(y + h), 0.0D).color(color1.getR(), color1.getG(), color1.getB(), color1.getA()).endVertex();
+      tessellator.draw();
       GlStateManager.enableTexture2D();
    }
 
    public static void rectangleHorizontalGradient(float x, float y, float width, float height, int color0, int color1) {
-      GL11.glHint(3152, 4354);
       GlStateManager.shadeModel(7425);
       float a0 = (float)(color0 >> 24 & 255) / 255.0F;
       float r0 = (float)(color0 >> 16 & 255) / 255.0F;
@@ -115,7 +102,7 @@ public class Draw {
       WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.disableTexture2D();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
       vertexbuffer.begin(7, DefaultVertexFormats.POSITION_COLOR);
       vertexbuffer.pos((double)x, (double)y + (double)height, 0.0D).color(r0, g0, b0, a0).endVertex();
       vertexbuffer.pos((double)x + (double)width, (double)y + (double)height, 0.0D).color(r1, g1, b1, a1).endVertex();
@@ -128,7 +115,6 @@ public class Draw {
 
    public static void rectangleVerticalGradient(float x, float y, float w, float h, int color0, int color1) {
       GlStateManager.enableBlend();
-      GL11.glHint(3152, 4354);
       GlStateManager.shadeModel(7425);
       float a0 = (float)(color0 >> 24 & 255) / 255.0F;
       float r0 = (float)(color0 >> 16 & 255) / 255.0F;
@@ -140,7 +126,7 @@ public class Draw {
       float b1 = (float)(color1 & 255) / 255.0F;
       Tessellator tessellator = Tessellator.getInstance();
       WorldRenderer vertexbuffer = tessellator.getBuffer();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
       vertexbuffer.begin(7, DefaultVertexFormats.POSITION_COLOR);
       vertexbuffer.pos((double)x, (double)y + (double)h, 0.0D).color(r1, g1, b1, a1).endVertex();
       vertexbuffer.pos((double)x + (double)w, (double)y + (double)h, 0.0D).color(r1, g1, b1, a1).endVertex();
@@ -156,7 +142,7 @@ public class Draw {
       WorldRenderer vertexbuffer = tessellator.getBuffer();
       GlStateManager.enableBlend();
       GlStateManager.disableTexture2D();
-      GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+      GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
       vertexbuffer.begin(2, DefaultVertexFormats.POSITION);
 
       for(int i = 0; i < vertices; ++i) {

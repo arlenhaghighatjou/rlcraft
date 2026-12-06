@@ -1,6 +1,7 @@
 package goblinbob.mobends.core.util;
 
-import goblinbob.mobends.core.kumo.KumoSerializer;
+import com.google.gson.JsonParser;
+import goblinbob.mobends.core.kumo.state.template.AnimatorTemplate;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -19,12 +20,12 @@ public class GsonResources {
       cache.clear();
    }
 
-   public static <T> T get(ResourceLocation location, Class<T> classOfT) throws IOException {
+   public static AnimatorTemplate getAnimatorTemplate(ResourceLocation location) throws IOException {
       InputStream stream = Minecraft.getMinecraft().getResourceManager().getResource(location).getInputStream();
       if (cache.containsKey(location)) {
-         return (T)cache.get(location);
+         return (AnimatorTemplate)cache.get(location);
       } else {
-         T resource = (T)KumoSerializer.INSTANCE.gson.fromJson(new InputStreamReader(stream), classOfT);
+         AnimatorTemplate resource = AnimatorTemplate.read(JsonParser.parseReader(new InputStreamReader(stream)).getAsJsonObject());
          cache.put(location, resource);
          return resource;
       }

@@ -1,5 +1,6 @@
 package goblinbob.mobends.core.kumo.variable;
 
+import net.lax1dude.eaglercraft.v1_8.HString;
 import net.minecraft.client.resources.I18n;
 
 public class KumoVariableEntry {
@@ -12,6 +13,6 @@ public class KumoVariableEntry {
    }
 
    public String getLocalizedName() {
-      return I18n.format(String.format("mobends.variable.%s", this.key), new Object[0]);
+      return I18n.format(HString.format("mobends.variable.%s", this.key), new Object[0]);
    }
 }

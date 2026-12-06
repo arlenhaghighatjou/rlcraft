@@ -20,7 +20,7 @@ public class SquidMutator extends Mutator<SquidData, EntitySquid, ModelSquid> {
    }
 
    public void storeVanillaModel(ModelSquid model) {
-      this.vanillaModel = (M)(new ModelSquid());
+      this.vanillaModel = new ModelSquid();
       ((ModelSquid)this.vanillaModel).squidBody = model.squidBody;
       ((ModelSquid)this.vanillaModel).squidTentacles = model.squidTentacles;
    }

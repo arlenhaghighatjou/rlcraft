@@ -1,10 +1,9 @@
 package goblinbob.mobends.core.client.gui.packswindow;
 
 import goblinbob.mobends.core.util.Draw;
-import net.minecraft.client.Minecraft;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
+import net.minecraft.client.Minecraft;
 
 public class GuiPackTab {
    public static final int WIDTH = 18;
@@ -51,7 +50,7 @@ public class GuiPackTab {
       Draw.texturedModalRect(this.x, yOffset, this.textureIndex * 18, textureY, 18, 15);
       if (this.selectedTransitionTween > 0.0F) {
          GlStateManager.enableBlend();
-         GlStateManager.tryBlendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ZERO);
+         GlStateManager.tryBlendFuncSeparate(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA, RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
          GlStateManager.color(1.0F, 1.0F, 1.0F, this.selectedTransitionTween);
          Draw.texturedModalRect(this.x, yOffset, this.textureIndex * 18, 147, 18, 15);
          GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);

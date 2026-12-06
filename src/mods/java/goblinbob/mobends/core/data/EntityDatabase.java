@@ -4,8 +4,8 @@ import goblinbob.mobends.core.bender.EntityBenderRegistry;
 import goblinbob.mobends.core.bender.PreviewHelper;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
@@ -28,9 +28,9 @@ public class EntityDatabase {
 
    public <T extends LivingEntityData<E>, E extends EntityLivingBase> T getOrMake(IEntityDataFactory<E> dataCreationFunction, E entity) {
       int entityId = entity.getEntityId();
-      T data = this.get(Integer.valueOf(entityId));
+      T data = (T)this.get(Integer.valueOf(entityId));
       if (data == null) {
-         data = dataCreationFunction.createEntityData(entity);
+         data = (T)dataCreationFunction.createEntityData(entity);
          this.add(entityId, data);
       }
 

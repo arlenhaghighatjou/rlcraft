@@ -1,5 +1,7 @@
 package goblinbob.mobends.core.util;
 
+import net.lax1dude.eaglercraft.v1_8.HString;
+
 public class BenchmarkTopic {
    private final String name;
    private final int maxIterations;
@@ -21,7 +23,7 @@ public class BenchmarkTopic {
       this.accumulative += stop - this.start;
       ++this.iterations;
       if (this.iterations >= this.maxIterations) {
-         System.out.println(String.format("[Benchmark: %s] Average %fns", this.name, (double)this.accumulative / (double)this.iterations));
+         System.out.println(HString.format("[Benchmark: %s] Average %fns", this.name, (double)this.accumulative / (double)this.iterations));
          this.iterations = 0;
          this.accumulative = 0L;
       }

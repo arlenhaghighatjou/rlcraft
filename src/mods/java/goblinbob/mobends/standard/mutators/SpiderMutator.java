@@ -22,7 +22,7 @@ public class SpiderMutator extends Mutator<SpiderData, EntitySpider, ModelSpider
    }
 
    public void storeVanillaModel(ModelSpider model) {
-      this.vanillaModel = (M)(new ModelSpider());
+      this.vanillaModel = new ModelSpider();
       ((ModelSpider)this.vanillaModel).spiderLeg1 = model.spiderLeg1;
       ((ModelSpider)this.vanillaModel).spiderLeg2 = model.spiderLeg2;
       ((ModelSpider)this.vanillaModel).spiderLeg3 = model.spiderLeg3;

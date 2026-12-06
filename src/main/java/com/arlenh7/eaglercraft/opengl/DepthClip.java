@@ -9,6 +9,10 @@ import net.lax1dude.eaglercraft.v1_8.opengl.WorldVertexBufferUploader;
 public class DepthClip {
 
 	public static void begin(int x, int y, int width, int height, int screenWidth, int screenHeight, double z, WorldRenderer buffer) {
+		begin(x, y, width, height, 0, 0, screenWidth, screenHeight, z, buffer);
+	}
+
+	public static void begin(int x, int y, int width, int height, int minX, int minY, int maxX, int maxY, double z, WorldRenderer buffer) {
 		GlStateManager.clear(RealOpenGLEnums.GL_DEPTH_BUFFER_BIT);
 		GlStateManager.enableDepth();
 		GlStateManager.depthMask(true);
@@ -16,10 +20,10 @@ public class DepthClip {
 		GlStateManager.colorMask(false, false, false, false);
 		GlStateManager.disableTexture2D();
 		buffer.begin(RealOpenGLEnums.GL_QUADS, VertexFormat.POSITION);
-		quad(buffer, 0, 0, screenWidth, y, z);
-		quad(buffer, 0, y + height, screenWidth, screenHeight, z);
-		quad(buffer, 0, y, x, y + height, z);
-		quad(buffer, x + width, y, screenWidth, y + height, z);
+		quad(buffer, minX, minY, maxX, y, z);
+		quad(buffer, minX, y + height, maxX, maxY, z);
+		quad(buffer, minX, y, x, y + height, z);
+		quad(buffer, x + width, y, maxX, y + height, z);
 		buffer.finishDrawing();
 		WorldVertexBufferUploader.func_181679_a(buffer);
 		GlStateManager.enableTexture2D();

@@ -1,6 +1,5 @@
 package goblinbob.mobends.core.client.gui;
 
-import goblinbob.mobends.core.WebAPI;
 import goblinbob.mobends.core.client.gui.elements.GuiSectionButton;
 import goblinbob.mobends.core.client.gui.packswindow.GuiPacksWindow;
 import goblinbob.mobends.core.client.gui.popup.GuiEditorNotFound;
@@ -9,13 +8,13 @@ import goblinbob.mobends.core.client.gui.settingswindow.GuiSettingsWindow;
 import goblinbob.mobends.core.network.NetworkConfiguration;
 import goblinbob.mobends.core.util.Draw;
 import java.io.IOException;
-import net.minecraft.client.gui.GuiScreen;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.ResourceLocation;
+import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
-import org.lwjgl.opengl.GL11;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.util.ResourceLocation;
 
 public class GuiBendsMenu extends GuiScreen {
    private static final ResourceLocation MENU_TITLE_TEXTURE = new ResourceLocation("mobends", "textures/gui/title.png");
@@ -91,13 +90,8 @@ public class GuiBendsMenu extends GuiScreen {
             IAnimationEditor editor = AnimationEditorRegistry.INSTANCE.getPrimaryEditor();
             if (editor == null) {
                this.openPopUp(new GuiEditorNotFound(this::closePopUp, () -> {
-                  GuiEditorNotFound editorNotFoundPopup = (GuiEditorNotFound)this.popUp;
-                  String downloadUrl = WebAPI.INSTANCE.getOfficialAnimationEditorUrl();
-                  if (downloadUrl != null && goblinbob.mobends.core.util.GuiHelper.openUrlInBrowser(downloadUrl)) {
-                     this.closePopUp();
-                  } else {
-                     editorNotFoundPopup.setErrorOccurred(true);
-                  }
+                  EagRuntime.openLink("https://mobends.com");
+                  this.closePopUp();
 
                }));
             } else {
@@ -123,8 +117,8 @@ public class GuiBendsMenu extends GuiScreen {
 
    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
       this.drawDefaultBackground();
-      GL11.glDisable(2896);
-      GL11.glEnable(3042);
+      GlStateManager.disableLighting();
+      GlStateManager.enableBlend();
       GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
       this.mc.renderEngine.bindTexture(MENU_TITLE_TEXTURE);
       int titleWidth = 334;

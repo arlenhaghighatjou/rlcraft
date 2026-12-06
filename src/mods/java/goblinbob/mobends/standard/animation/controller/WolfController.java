@@ -22,7 +22,7 @@ public class WolfController implements IAnimationController<WolfData> {
 
    public WolfController() {
       try {
-         this.animatorTemplate = (AnimatorTemplate)GsonResources.get(WOLF_ANIMATOR, AnimatorTemplate.class);
+         this.animatorTemplate = GsonResources.getAnimatorTemplate(WOLF_ANIMATOR);
          this.kumoAnimatorState = new KumoAnimatorState<WolfData>(this.animatorTemplate, (key) -> {
             try {
                return AnimationLoader.loadFromPath(key);

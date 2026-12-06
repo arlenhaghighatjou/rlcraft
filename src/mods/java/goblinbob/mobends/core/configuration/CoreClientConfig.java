@@ -2,8 +2,8 @@ package goblinbob.mobends.core.configuration;
 
 import goblinbob.mobends.core.bender.EntityBender;
 import goblinbob.mobends.core.bender.EntityBenderRegistry;
-import java.io.File;
 import java.util.Collection;
+import net.lax1dude.eaglercraft.v1_8.internal.vfs2.VFile2;
 
 public class CoreClientConfig extends CoreConfig {
    private static final String[] emptyStringList = new String[0];
@@ -12,7 +12,7 @@ public class CoreClientConfig extends CoreConfig {
    private static final String CATEGORY_ANIMATED = "Animated";
    public String[] appliedPackKeys = new String[0];
 
-   public CoreClientConfig(File file) {
+   public CoreClientConfig(VFile2 file) {
       super(file);
       this.load();
    }

@@ -11,11 +11,12 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.function.Supplier;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.EnumHandSide;
-import org.lwjgl.opengl.GL11;
 
 public class SwordTrail {
    protected final Supplier<IColorRead> baseColor;
@@ -32,22 +33,23 @@ public class SwordTrail {
    public void render() {
       GlStateManager.depthFunc(515);
       GlStateManager.enableBlend();
-      GlStateManager.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
+      GlStateManager.blendFunc(RealOpenGLEnums.GL_SRC_ALPHA, RealOpenGLEnums.GL_ONE_MINUS_SRC_ALPHA);
       GlStateManager.disableCull();
       GlStateManager.disableLighting();
       GlStateManager.disableTexture2D();
-      GL11.glHint(3152, 4354);
       GlStateManager.shadeModel(7425);
       GlStateManager.pushMatrix();
-      GlStateManager.glBegin(7);
+      Tessellator tessellator = Tessellator.getInstance();
+      WorldRenderer buffer = tessellator.getBuffer();
+      buffer.begin(7, DefaultVertexFormats.POSITION_COLOR);
       Iterator<SwordTrail.TrailPart> it = this.trailPartList.iterator();
 
       for(boolean first = true; it.hasNext(); first = false) {
          SwordTrail.TrailPart part = (SwordTrail.TrailPart)it.next();
-         part.draw(first, !it.hasNext());
+         part.draw(buffer, first, !it.hasNext());
       }
 
-      GlStateManager.glEnd();
+      tessellator.draw();
       GlStateManager.popMatrix();
       GlStateManager.enableTexture2D();
       GlStateManager.disableCull();
@@ -122,7 +124,7 @@ public class SwordTrail {
          this.position.z += this.velocityZ * ticksPerFrame;
       }
 
-      public void draw(boolean first, boolean last) {
+      public void draw(WorldRenderer buffer, boolean first, boolean last) {
          float alpha = this.ticksExisted / 5.0F;
          alpha = Math.min(alpha, 1.0F);
          alpha = 1.0F - alpha;
@@ -143,17 +145,19 @@ public class SwordTrail {
             point.add(this.position);
          }
 
-         GlStateManager.color(this.baseColor.getR(), this.baseColor.getG(), this.baseColor.getB(), alpha);
+         float red = this.baseColor.getR();
+         float green = this.baseColor.getG();
+         float blue = this.baseColor.getB();
          if (!first) {
-            GlStateManager.glVertex3f(points[1].x, points[1].y, points[1].z);
-            GlStateManager.glVertex3f(points[0].x, points[0].y, points[0].z);
+            buffer.pos((double)points[1].x, (double)points[1].y, (double)points[1].z).color(red, green, blue, alpha).endVertex();
+            buffer.pos((double)points[0].x, (double)points[0].y, (double)points[0].z).color(red, green, blue, alpha).endVertex();
          }
 
-         GlStateManager.glVertex3f(points[0].x, points[0].y, points[0].z);
-         GlStateManager.glVertex3f(points[1].x, points[1].y, points[1].z);
+         buffer.pos((double)points[0].x, (double)points[0].y, (double)points[0].z).color(red, green, blue, alpha).endVertex();
+         buffer.pos((double)points[1].x, (double)points[1].y, (double)points[1].z).color(red, green, blue, alpha).endVertex();
          if (last) {
-            GlStateManager.glVertex3f(points[1].x, points[1].y, points[1].z);
-            GlStateManager.glVertex3f(points[0].x, points[0].y, points[0].z);
+            buffer.pos((double)points[1].x, (double)points[1].y, (double)points[1].z).color(red, green, blue, alpha).endVertex();
+            buffer.pos((double)points[0].x, (double)points[0].y, (double)points[0].z).color(red, green, blue, alpha).endVertex();
          }
 
       }

@@ -6,10 +6,9 @@ import goblinbob.mobends.core.data.IEntityDataFactory;
 import goblinbob.mobends.core.data.LivingEntityData;
 import goblinbob.mobends.core.mutators.IMutatorFactory;
 import goblinbob.mobends.core.mutators.Mutator;
-import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.RenderLivingBase;
@@ -96,7 +95,7 @@ public abstract class EntityBender<T extends EntityLivingBase> {
    public boolean applyMutation(RenderLivingBase<? extends T> renderer, T entity, float partialTicks) {
       Mutator<LivingEntityData<T>, T, ?> mutator = (Mutator)this.mutatorMap.get(renderer);
       if (mutator == null) {
-         mutator = this.getMutatorFactory().createMutator(this.getDataFactory());
+         mutator = (Mutator)this.getMutatorFactory().createMutator(this.getDataFactory());
          if (!mutator.mutate(renderer)) {
             return false;
          }
@@ -131,17 +130,16 @@ public abstract class EntityBender<T extends EntityLivingBase> {
    }
 
    protected T createPreviewEntity() {
-      try {
-         EntityLiving entity = (EntityLiving)this.entityClass.getConstructor(World.class).newInstance(Minecraft.getMinecraft().world);
-         entity.world = Minecraft.getMinecraft().world;
-         entity.setLocationAndAngles(0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
-         entity.onInitialSpawn(entity.world.getDifficultyForLocation(entity.getPosition()), (IEntityLivingData)null);
-         PreviewHelper.registerPreviewEntity(entity);
-         return (T)entity;
-      } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException | InstantiationException var2) {
-         var2.printStackTrace();
+      EntityLiving entity = (EntityLiving)EntityList.newEntity(this.entityClass, Minecraft.getMinecraft().world);
+      if (entity == null) {
          return (T)null;
       }
+
+      entity.world = Minecraft.getMinecraft().world;
+      entity.setLocationAndAngles(0.0D, 0.0D, 0.0D, 0.0F, 0.0F);
+      entity.onInitialSpawn(entity.world.getDifficultyForLocation(entity.getPosition()), (IEntityLivingData)null);
+      PreviewHelper.registerPreviewEntity(entity);
+      return (T)entity;
    }
 
    public Mutator<?, ?, ?> getMutator(RenderLivingBase<? extends EntityLivingBase> renderer) {

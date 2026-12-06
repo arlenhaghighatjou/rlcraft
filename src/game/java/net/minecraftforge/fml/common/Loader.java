@@ -282,6 +282,7 @@ public class Loader
         mods.add(new FMLModContainer<>("kiwi", "Kiwi", "0.5.3.32", "", "[1.12, 1.13)", "kiwi", snownee.kiwi.Kiwi::new, snownee.kiwi.Kiwi::handleModStateEvent));
         mods.add(new FMLModContainer<>("snowrealmagic", "Snow! Real Magic!", "0.7.1", "", "[1.12, 1.13)", "snowrealmagic", snownee.snow.SnowRealMagic::new, snownee.snow.SnowRealMagic::handleModStateEvent));
         mods.add(new FMLModContainer<>("fbp", "fbp", "1.0", "", "[1.12,1.13)", "fbp", com.TominoCZ.FBP.FBP::new, com.TominoCZ.FBP.FBP::handleModStateEvent).clientSideOnly());
+        mods.add(new FMLModContainer<>("mobends", "mobends", "1.0", "", "", "mobends", goblinbob.mobends.standard.main.MoBends::new, goblinbob.mobends.standard.main.MoBends::handleModStateEvent));
         namedMods = Maps.uniqueIndex(mods, ModContainer::getModId);
         for (int i = 0, l = mods.size(); i < l; ++i)
         {

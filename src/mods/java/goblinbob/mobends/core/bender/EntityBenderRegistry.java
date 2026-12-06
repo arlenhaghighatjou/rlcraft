@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import net.lax1dude.eaglercraft.v1_8.HString;
 import net.minecraft.entity.EntityLivingBase;
 
 public class EntityBenderRegistry {
@@ -22,7 +23,7 @@ public class EntityBenderRegistry {
    }
 
    public void registerBender(EntityBender<?> entityBender) {
-      Core.LOG.info(String.format("Registering %s", entityBender.getKey()));
+      Core.LOG.info(HString.format("Registering %s", entityBender.getKey()));
       this.entityClassToBenderMap.put(entityBender.entityClass, entityBender);
    }
 

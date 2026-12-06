@@ -9,12 +9,13 @@ import goblinbob.mobends.core.client.gui.elements.GuiCompactTextField;
 import goblinbob.mobends.core.util.Draw;
 import goblinbob.mobends.core.util.GuiHelper;
 import java.io.IOException;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.ResourceLocation;
 import net.lax1dude.eaglercraft.v1_8.Keyboard;
 import net.lax1dude.eaglercraft.v1_8.Mouse;
+import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.util.ResourceLocation;
 
 public class GuiSettingsWindow extends GuiScreen {
    public static final ResourceLocation BACKGROUND_TEXTURE = new ResourceLocation("mobends", "textures/gui/pack_window.png");
@@ -122,5 +123,9 @@ public class GuiSettingsWindow extends GuiScreen {
          this.bendsSettingsListUI.addElement(new GuiBenderSettings(bender));
       }
 
+   }
+
+   public GuiTextField getDeclaredTextField() {
+      return this.getClass() == GuiSettingsWindow.class ? this.filterQueryInput : super.getDeclaredTextField();
    }
 }

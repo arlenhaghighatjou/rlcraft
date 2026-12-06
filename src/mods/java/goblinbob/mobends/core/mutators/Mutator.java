@@ -48,7 +48,7 @@ public abstract class Mutator<D extends LivingEntityData<E>, E extends EntityLiv
    public boolean mutate(RenderLivingBase<? extends E> renderer) {
       if (renderer.getMainModel() != null && !this.shouldModelBeSkipped(renderer.getMainModel())) {
          this.fetchFields(renderer);
-         M model = renderer.getMainModel();
+         M model = (M)renderer.getMainModel();
          float scaleFactor = 0.0F;
          boolean isModelVanilla = this.isModelVanilla(model);
          if (isModelVanilla) {
@@ -70,7 +70,7 @@ public abstract class Mutator<D extends LivingEntityData<E>, E extends EntityLiv
 
    public void demutate(RenderLivingBase<? extends E> renderer) {
       if (!this.shouldModelBeSkipped(renderer.getMainModel())) {
-         M model = renderer.getMainModel();
+         M model = (M)renderer.getMainModel();
          this.applyVanillaModel(model);
          if (this.layerRenderers != null) {
             for(int i = 0; i < this.layerRenderers.size(); ++i) {
@@ -138,7 +138,7 @@ public abstract class Mutator<D extends LivingEntityData<E>, E extends EntityLiv
       data.limbSwingAmount.set(Float.valueOf(this.limbSwingAmount));
       data.swingProgress.set(Float.valueOf(this.swingProgress));
       KumoVariableRegistry.instance.provideTemporaryData(data);
-      IAnimationController<D> controller = data.getController();
+      IAnimationController<D> controller = (IAnimationController<D>)data.getController();
       Collection<String> actions = controller.perform(data);
       SmoothVector3f lastGlobalOffset = new SmoothVector3f(data.globalOffset);
       SmoothVector3f lastLocalOffset = new SmoothVector3f(data.localOffset);

@@ -4,11 +4,7 @@ import goblinbob.mobends.core.math.Quaternion;
 import goblinbob.mobends.core.math.QuaternionUtils;
 import goblinbob.mobends.core.math.vector.IVec3f;
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -178,15 +174,6 @@ public class GUtil {
       return null;
    }
 
-   public static String[] readLines(File file) {
-      try {
-         return readLines(new BufferedReader(new FileReader(file)));
-      } catch (FileNotFoundException var2) {
-         var2.printStackTrace();
-         return null;
-      }
-   }
-
    public static String readFile(BufferedReader reader) {
       try {
          String content;
@@ -204,30 +191,5 @@ public class GUtil {
       }
 
       return null;
-   }
-
-   public static String readFile(File file) {
-      try {
-         return readFile(new BufferedReader(new FileReader(file)));
-      } catch (FileNotFoundException var2) {
-         var2.printStackTrace();
-         return null;
-      }
-   }
-
-   public static void writeLines(File file, String[] lines) {
-      try {
-         BufferedWriter os = new BufferedWriter(new FileWriter(file));
-
-         for(String line : lines) {
-            os.write(line);
-            os.newLine();
-         }
-
-         os.close();
-      } catch (IOException var7) {
-         var7.printStackTrace();
-      }
-
    }
 }

@@ -49,7 +49,7 @@ public class DefaultAddon implements IAddon {
       registry.registerNewEntity(EntitySpider.class, SpiderData::new, SpiderMutator::new, new SpiderRenderer(), new SpiderPreviewer(), "head", "body", "neck", "leg1", "leg2", "leg3", "leg4", "leg5", "leg6", "leg7", "leg8", "foreLeg1", "foreLeg2", "foreLeg3", "foreLeg4", "foreLeg5", "foreLeg6", "foreLeg7", "foreLeg8");
       registry.registerNewEntity(EntitySquid.class, SquidData::new, SquidMutator::new, new SquidRenderer(), "body", "tentacle1", "tentacle2", "tentacle3", "tentacle4", "tentacle5", "tentacle6", "tentacle7", "tentacle8");
       registry.registerNewEntity(EntityWolf.class, WolfData::new, WolfMutator::new, new WolfRenderer(), "wolfHeadMain", "wolfBody", "wolfLeg1", "wolfLeg2", "wolfLeg3", "wolfLeg4", "wolfTail", "wolfMane");
-      registry.registerTriggerCondition("wolf_state", WolfStateCondition::new, WolfStateCondition.Template.class);
+      registry.registerTriggerCondition("wolf_state", WolfStateCondition::new, WolfStateCondition.Template::read);
    }
 
    public void onRenderTick(float partialTicks) {

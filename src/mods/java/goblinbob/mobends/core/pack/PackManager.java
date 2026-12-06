@@ -4,19 +4,18 @@ import goblinbob.mobends.core.Core;
 import goblinbob.mobends.core.configuration.CoreClientConfig;
 import goblinbob.mobends.core.flux.ObservableMap;
 import goblinbob.mobends.core.util.ErrorReporter;
-import java.io.File;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import net.lax1dude.eaglercraft.v1_8.HString;
+import net.lax1dude.eaglercraft.v1_8.internal.vfs2.VFile2;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
 
 public class PackManager {
    public static final PackManager INSTANCE = new PackManager();
-   private File localDirectory;
-   private PackCache cache;
-   private ThumbnailProvider thumbnailProvider;
+   private VFile2 localDirectory;
    private ObservableMap<String, LocalBendsPack> localPacks = new ObservableMap<String, LocalBendsPack>();
    private CoreClientConfig config;
    private final List<IBendsPack> appliedPacks = new LinkedList();
@@ -25,10 +24,7 @@ public class PackManager {
    }
 
    public void initialize(CoreClientConfig config) {
-      this.localDirectory = new File(Minecraft.getMinecraft().mcDataDir, "bendspacks");
-      this.localDirectory.mkdir();
-      this.cache = new PackCache(new File(this.localDirectory, "public_cache"));
-      this.thumbnailProvider = new ThumbnailProvider(this.cache);
+      this.localDirectory = new VFile2("bendspacks");
       this.config = config;
 
       try {
@@ -43,15 +39,16 @@ public class PackManager {
    public void initLocalPacks() throws InvalidPackFormatException {
       this.localPacks.clear();
       this.appliedPacks.clear();
-      File[] files = this.localDirectory.listFiles();
+      List<VFile2> files = this.localDirectory.listFiles(false);
       if (files != null) {
-         for(File file : files) {
-            if (file.getAbsolutePath().endsWith(".bendsmeta")) {
-               try {
-                  LocalBendsPack bendsPack = LocalBendsPack.readFromFile(file);
+         for(int i = 0; i < files.size(); ++i) {
+            VFile2 file = (VFile2)files.get(i);
+            if (file.getPath().endsWith(".bendsmeta")) {
+               LocalBendsPack bendsPack = LocalBendsPack.readFromFile(file);
+               if (bendsPack != null) {
                   this.localPacks.put(bendsPack.getKey(), bendsPack);
-               } catch (IOException var8) {
-                  Core.LOG.severe(String.format("Couldn't load local bends pack: '%s'", file.getName()));
+               } else {
+                  Core.LOG.severe(HString.format("Couldn't load local bends pack: '%s'", file.getName()));
                }
             }
          }
@@ -113,23 +110,7 @@ public class PackManager {
       return this.localPacks.values();
    }
 
-   public ResourceLocation getThumbnailLocation(String packName, String thumbnailUrl) {
-      return this.thumbnailProvider.getThumbnailLocation(packName, thumbnailUrl);
-   }
-
-   public File getLocalDirectory() {
-      return this.localDirectory;
-   }
-
-   public File getMetaFileForPack(String filename) throws IOException {
-      File packFile = new File(this.localDirectory, filename + ".bendsmeta");
-      packFile.createNewFile();
-      return packFile;
-   }
-
-   public File getDataFileForPack(String filename) throws IOException {
-      File packFile = new File(this.localDirectory, filename + ".bends");
-      packFile.createNewFile();
-      return packFile;
+   public VFile2 getDataFileForPack(String filename) {
+      return new VFile2(this.localDirectory, filename + ".bends");
    }
 }

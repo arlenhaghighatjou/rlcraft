@@ -4,7 +4,6 @@ import goblinbob.mobends.core.math.matrix.IMat4x4d;
 import goblinbob.mobends.core.math.vector.IVec3f;
 import goblinbob.mobends.core.math.vector.Vec3f;
 import goblinbob.mobends.core.math.vector.VectorUtils;
-import java.nio.FloatBuffer;
 
 public class QuaternionUtils {
    public static final float PI = 3.1415927F;
@@ -40,8 +39,7 @@ public class QuaternionUtils {
       return quat;
    }
 
-   public static FloatBuffer quatToGlMatrix(FloatBuffer buffer, Quaternion quaternionIn) {
-      buffer.clear();
+   public static float[] quatToGlMatrix(float[] buffer, Quaternion quaternionIn) {
       float f = quaternionIn.x * quaternionIn.x;
       float f1 = quaternionIn.x * quaternionIn.y;
       float f2 = quaternionIn.x * quaternionIn.z;
@@ -51,23 +49,22 @@ public class QuaternionUtils {
       float f6 = quaternionIn.y * quaternionIn.w;
       float f7 = quaternionIn.z * quaternionIn.z;
       float f8 = quaternionIn.z * quaternionIn.w;
-      buffer.put(1.0F - 2.0F * (f4 + f7));
-      buffer.put(2.0F * (f1 + f8));
-      buffer.put(2.0F * (f2 - f6));
-      buffer.put(0.0F);
-      buffer.put(2.0F * (f1 - f8));
-      buffer.put(1.0F - 2.0F * (f + f7));
-      buffer.put(2.0F * (f5 + f3));
-      buffer.put(0.0F);
-      buffer.put(2.0F * (f2 + f6));
-      buffer.put(2.0F * (f5 - f3));
-      buffer.put(1.0F - 2.0F * (f + f4));
-      buffer.put(0.0F);
-      buffer.put(0.0F);
-      buffer.put(0.0F);
-      buffer.put(0.0F);
-      buffer.put(1.0F);
-      buffer.rewind();
+      buffer[0] = 1.0F - 2.0F * (f4 + f7);
+      buffer[1] = 2.0F * (f1 + f8);
+      buffer[2] = 2.0F * (f2 - f6);
+      buffer[3] = 0.0F;
+      buffer[4] = 2.0F * (f1 - f8);
+      buffer[5] = 1.0F - 2.0F * (f + f7);
+      buffer[6] = 2.0F * (f5 + f3);
+      buffer[7] = 0.0F;
+      buffer[8] = 2.0F * (f2 + f6);
+      buffer[9] = 2.0F * (f5 - f3);
+      buffer[10] = 1.0F - 2.0F * (f + f4);
+      buffer[11] = 0.0F;
+      buffer[12] = 0.0F;
+      buffer[13] = 0.0F;
+      buffer[14] = 0.0F;
+      buffer[15] = 1.0F;
       return buffer;
    }
 

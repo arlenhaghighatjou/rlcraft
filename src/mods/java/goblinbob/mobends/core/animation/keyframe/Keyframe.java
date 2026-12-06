@@ -1,11 +1,22 @@
 package goblinbob.mobends.core.animation.keyframe;
 
+import com.google.gson.JsonObject;
+import goblinbob.mobends.core.kumo.KumoSerializer;
+
 public class Keyframe {
    public float[] position;
    public float[] rotation;
    public float[] scale;
 
    public Keyframe() {
+   }
+
+   public static Keyframe read(JsonObject json) {
+      Keyframe keyframe = new Keyframe();
+      keyframe.position = KumoSerializer.readFloats(json, "position");
+      keyframe.rotation = KumoSerializer.readFloats(json, "rotation");
+      keyframe.scale = KumoSerializer.readFloats(json, "scale");
+      return keyframe;
    }
 
    public void mirrorRotationYZ() {

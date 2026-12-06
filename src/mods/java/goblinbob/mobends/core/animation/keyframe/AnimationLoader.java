@@ -1,11 +1,7 @@
 package goblinbob.mobends.core.animation.keyframe;
 
-import com.google.gson.Gson;
-import com.google.gson.stream.JsonReader;
+import com.google.gson.JsonParser;
 import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -26,17 +22,8 @@ public class AnimationLoader {
       cachedAnimations.clear();
    }
 
-   public static KeyframeAnimation loadFromFile(File file) throws IOException {
-      if (file.getName().endsWith(".json")) {
-         JsonReader fileReader = new JsonReader(new FileReader(file));
-         return (KeyframeAnimation)(new Gson()).fromJson(fileReader, KeyframeAnimation.class);
-      } else {
-         return BinaryAnimationLoader.loadFromBinaryInputStream(new BufferedInputStream(new FileInputStream(file)));
-      }
-   }
-
    public static KeyframeAnimation loadFromString(String animationJson) {
-      return (KeyframeAnimation)(new Gson()).fromJson(animationJson, KeyframeAnimation.class);
+      return KeyframeAnimation.read(JsonParser.parseString(animationJson).getAsJsonObject());
    }
 
    public static KeyframeAnimation loadFromResource(ResourceLocation location) throws IOException {
@@ -46,7 +33,7 @@ public class AnimationLoader {
       } else {
          KeyframeAnimation animation = null;
          if (location.getResourcePath().endsWith(".json")) {
-            animation = (KeyframeAnimation)(new Gson()).fromJson(new InputStreamReader(stream), KeyframeAnimation.class);
+            animation = KeyframeAnimation.read(JsonParser.parseReader(new InputStreamReader(stream)).getAsJsonObject());
          } else {
             animation = BinaryAnimationLoader.loadFromBinaryInputStream(stream);
          }

@@ -25,7 +25,7 @@ public class PigZombieMutator extends BipedMutator<PigZombieData, EntityPigZombi
 
    public void storeVanillaModel(ModelZombie model) {
       ModelZombie vanillaModel = new ModelZombie(0.0F, this.halfTexture);
-      this.vanillaModel = (M)vanillaModel;
+      this.vanillaModel = vanillaModel;
       super.storeVanillaModel(model);
    }
 

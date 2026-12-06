@@ -1,13 +1,13 @@
 package goblinbob.mobends.core.animation.keyframe;
 
 import goblinbob.mobends.core.util.SerialHelper;
+import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.apache.http.util.ByteArrayBuffer;
 
 public class BinaryAnimationLoader {
    private static final String HEADER = "BENDSANIM";
@@ -31,10 +31,10 @@ public class BinaryAnimationLoader {
          int amountOfBones = dataInputStream.readInt();
 
          for(int i = 0; i < amountOfBones; ++i) {
-            ByteArrayBuffer buffer = new ByteArrayBuffer(16);
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream(16);
 
             for(byte character = dataInputStream.readByte(); character != 0; character = dataInputStream.readByte()) {
-               buffer.append(character);
+               buffer.write(character);
             }
 
             String boneName = new String(buffer.toByteArray(), StandardCharsets.UTF_8);

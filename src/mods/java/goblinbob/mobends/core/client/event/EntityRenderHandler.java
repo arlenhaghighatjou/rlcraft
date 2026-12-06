@@ -9,13 +9,17 @@ import net.minecraft.client.renderer.entity.RenderLivingBase;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.client.event.RenderLivingEvent.Post;
 import net.minecraftforge.client.event.RenderLivingEvent.Pre;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 
 public class EntityRenderHandler {
    public EntityRenderHandler() {
    }
 
-   @SubscribeEvent
+   public void register(EventBus bus) {
+      bus.register(Pre.class, this::beforeLivingRender);
+      bus.register(Post.class, this::afterLivingRender);
+   }
+
    public void beforeLivingRender(Pre<? extends EntityLivingBase> event) {
       EntityLivingBase living = event.getEntity();
       EntityBender<EntityLivingBase> entityBender = EntityBenderRegistry.instance.<EntityLivingBase>getForEntity(living);
@@ -36,7 +40,6 @@ public class EntityRenderHandler {
       }
    }
 
-   @SubscribeEvent
    public void afterLivingRender(Post<? extends EntityLivingBase> event) {
       EntityBender<EntityLivingBase> entityBender = EntityBenderRegistry.instance.<EntityLivingBase>getForEntity(event.getEntity());
       if (entityBender != null) {

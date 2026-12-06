@@ -8,7 +8,6 @@ import goblinbob.mobends.core.client.model.ModelPartPostOffset;
 import goblinbob.mobends.core.data.IEntityDataFactory;
 import goblinbob.mobends.standard.client.renderer.entity.layers.LayerCustomCape;
 import goblinbob.mobends.standard.client.renderer.entity.layers.LayerCustomElytra;
-import goblinbob.mobends.standard.client.renderer.entity.layers.LayerPlayerAccessories;
 import goblinbob.mobends.standard.data.PlayerData;
 import goblinbob.mobends.standard.previewer.PlayerPreviewer;
 import net.minecraft.client.entity.AbstractClientPlayer;
@@ -36,7 +35,6 @@ public class PlayerMutator extends BipedMutator<PlayerData, AbstractClientPlayer
    protected LayerCape layerCapeVanilla;
    protected LayerCustomElytra layerElytra;
    protected LayerElytra layerElytraVanilla;
-   protected LayerPlayerAccessories layerPlayerAccessories;
 
    public PlayerMutator(IEntityDataFactory<AbstractClientPlayer> dataFactory) {
       super(dataFactory);
@@ -48,8 +46,6 @@ public class PlayerMutator extends BipedMutator<PlayerData, AbstractClientPlayer
 
    public boolean mutate(RenderLivingBase<? extends AbstractClientPlayer> renderer) {
       if (super.mutate(renderer)) {
-         this.layerPlayerAccessories = new LayerPlayerAccessories(renderer);
-         this.layerRenderers.add(this.layerPlayerAccessories);
          return true;
       } else {
          return false;
@@ -58,7 +54,6 @@ public class PlayerMutator extends BipedMutator<PlayerData, AbstractClientPlayer
 
    public void demutate(RenderLivingBase<? extends AbstractClientPlayer> renderer) {
       super.demutate(renderer);
-      this.layerRenderers.remove(this.layerPlayerAccessories);
    }
 
    public void fetchFields(RenderLivingBase<? extends AbstractClientPlayer> renderer) {
@@ -68,7 +63,7 @@ public class PlayerMutator extends BipedMutator<PlayerData, AbstractClientPlayer
 
    public void storeVanillaModel(ModelPlayer model) {
       ModelPlayer vanillaModel = new ModelPlayer(0.0F, this.smallArms);
-      this.vanillaModel = (M)vanillaModel;
+      this.vanillaModel = vanillaModel;
       super.storeVanillaModel(model);
       vanillaModel.bipedBodyWear = model.bipedBodyWear;
       vanillaModel.bipedLeftArmwear = model.bipedLeftArmwear;
@@ -120,7 +115,6 @@ public class PlayerMutator extends BipedMutator<PlayerData, AbstractClientPlayer
          this.layerRenderers.set(index, this.layerElytraVanilla);
       }
 
-      this.layerRenderers.remove(this.layerPlayerAccessories);
    }
 
    public boolean createParts(ModelPlayer original, float scaleFactor) {

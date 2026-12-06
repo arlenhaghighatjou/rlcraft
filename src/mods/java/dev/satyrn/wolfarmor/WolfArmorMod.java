@@ -36,6 +36,7 @@ public class WolfArmorMod {
          dev.satyrn.wolfarmor.api.util.Recipes.registerHolders();
          dev.satyrn.wolfarmor.api.util.Capabilities.registerCapabilities();
          com.attributestudios.wolfarmor.api.util.Capabilities.registerCapabilities();
+         dev.satyrn.wolfarmor.api.compatibility.Compatibility.register(new dev.satyrn.wolfarmor.compatibility.mobends.MoBendsProvider());
       } else if (event instanceof FMLPreInitializationEvent) {
          this.preInit((FMLPreInitializationEvent)event);
       } else if (event instanceof FMLInitializationEvent) {

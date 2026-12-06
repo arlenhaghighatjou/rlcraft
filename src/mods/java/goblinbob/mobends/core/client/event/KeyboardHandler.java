@@ -5,7 +5,7 @@ import goblinbob.mobends.standard.main.MoBends;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 import net.minecraftforge.fml.common.gameevent.InputEvent.KeyInputEvent;
 
 public class KeyboardHandler {
@@ -21,7 +21,10 @@ public class KeyboardHandler {
       ClientRegistry.registerKeyBinding(KEY_REFRESH);
    }
 
-   @SubscribeEvent
+   public void register(EventBus bus) {
+      bus.register(KeyInputEvent.class, this::onKeyPressed);
+   }
+
    public void onKeyPressed(KeyInputEvent event) {
       if (KEY_MENU.isPressed()) {
          Minecraft.getMinecraft().displayGuiScreen(new GuiBendsMenu());

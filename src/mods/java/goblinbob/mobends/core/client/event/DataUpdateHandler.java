@@ -3,7 +3,7 @@ package goblinbob.mobends.core.client.event;
 import goblinbob.mobends.core.addon.Addons;
 import goblinbob.mobends.core.data.EntityDatabase;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.eventhandler.EventBus;
 import net.minecraftforge.fml.common.gameevent.TickEvent.ClientTickEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent.Phase;
 import net.minecraftforge.fml.common.gameevent.TickEvent.RenderTickEvent;
@@ -20,7 +20,11 @@ public class DataUpdateHandler {
       return ticks;
    }
 
-   @SubscribeEvent
+   public void register(EventBus bus) {
+      bus.register(RenderTickEvent.class, this::updateAnimations);
+      bus.register(ClientTickEvent.class, this::onClientTick);
+   }
+
    public void updateAnimations(RenderTickEvent event) {
       if (event.phase != Phase.END) {
          if (Minecraft.getMinecraft().world != null && Minecraft.getMinecraft().player != null) {
@@ -50,7 +54,6 @@ public class DataUpdateHandler {
       EntityDatabase.instance.onTicksRestart();
    }
 
-   @SubscribeEvent
    public void onClientTick(ClientTickEvent event) {
       if (event.phase != Phase.END && Minecraft.getMinecraft().player != null && !Minecraft.getMinecraft().isGamePaused()) {
          EntityDatabase.instance.updateClient();

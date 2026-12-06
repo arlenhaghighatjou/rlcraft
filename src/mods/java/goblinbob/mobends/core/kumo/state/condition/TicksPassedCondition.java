@@ -1,6 +1,8 @@
 package goblinbob.mobends.core.kumo.state.condition;
 
+import com.google.gson.JsonObject;
 import goblinbob.mobends.core.client.event.DataUpdateHandler;
+import goblinbob.mobends.core.kumo.KumoSerializer;
 import goblinbob.mobends.core.kumo.state.template.TriggerConditionTemplate;
 
 public class TicksPassedCondition implements ITriggerCondition {
@@ -23,6 +25,13 @@ public class TicksPassedCondition implements ITriggerCondition {
       public int ticksToPass;
 
       public Template() {
+      }
+
+      public static TicksPassedCondition.Template read(JsonObject json) {
+         TicksPassedCondition.Template template = new TicksPassedCondition.Template();
+         template.type = KumoSerializer.readString(json, "type", (String)null);
+         template.ticksToPass = KumoSerializer.readInt(json, "ticksToPass", template.ticksToPass);
+         return template;
       }
    }
 }

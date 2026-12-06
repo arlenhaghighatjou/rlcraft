@@ -1,7 +1,5 @@
 package goblinbob.mobends.core;
 
-import goblinbob.mobends.core.asset.AssetReloadListener;
-import goblinbob.mobends.core.asset.AssetsModule;
 import goblinbob.mobends.core.bender.EntityBenderRegistry;
 import goblinbob.mobends.core.client.event.DataUpdateHandler;
 import goblinbob.mobends.core.client.event.EntityRenderHandler;
@@ -9,13 +7,8 @@ import goblinbob.mobends.core.client.event.FluxHandler;
 import goblinbob.mobends.core.client.event.KeyboardHandler;
 import goblinbob.mobends.core.client.event.WorldJoinHandler;
 import goblinbob.mobends.core.configuration.CoreClientConfig;
-import goblinbob.mobends.core.connection.ConnectionManager;
-import goblinbob.mobends.core.env.EnvironmentModule;
 import goblinbob.mobends.core.pack.PackManager;
-import goblinbob.mobends.core.supporters.SupporterContent;
 import javax.annotation.Nullable;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -27,10 +20,6 @@ public class CoreClient extends Core<CoreClientConfig> {
 
    CoreClient() {
       INSTANCE = this;
-      this.registerModule(new EnvironmentModule.Factory());
-      this.registerModule(new ConnectionManager.Factory());
-      this.registerModule(new AssetsModule.Factory());
-      this.registerModule(new SupporterContent.Factory());
    }
 
    public CoreClientConfig getConfiguration() {
@@ -46,13 +35,11 @@ public class CoreClient extends Core<CoreClientConfig> {
       super.init(event);
       PackManager.INSTANCE.initialize(this.configuration);
       KeyboardHandler.initKeyBindings();
-      MinecraftForge.EVENT_BUS.register(new EntityRenderHandler());
-      MinecraftForge.EVENT_BUS.register(new DataUpdateHandler());
-      MinecraftForge.EVENT_BUS.register(new KeyboardHandler());
-      MinecraftForge.EVENT_BUS.register(new FluxHandler());
-      MinecraftForge.EVENT_BUS.register(new WorldJoinHandler());
-      IReloadableResourceManager resourceManager = (IReloadableResourceManager)Minecraft.getMinecraft().getResourceManager();
-      resourceManager.registerReloadListener(new AssetReloadListener());
+      (new EntityRenderHandler()).register(MinecraftForge.EVENT_BUS);
+      (new DataUpdateHandler()).register(MinecraftForge.EVENT_BUS);
+      (new KeyboardHandler()).register(MinecraftForge.EVENT_BUS);
+      (new FluxHandler()).register(MinecraftForge.EVENT_BUS);
+      (new WorldJoinHandler()).register(MinecraftForge.EVENT_BUS);
    }
 
    public void postInit(FMLPostInitializationEvent event) {

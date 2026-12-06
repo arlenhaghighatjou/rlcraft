@@ -1,17 +1,14 @@
 package goblinbob.mobends.core.pack;
 
-import com.google.gson.Gson;
-import com.google.gson.stream.JsonReader;
+import com.google.gson.JsonParser;
 import goblinbob.mobends.core.util.BendsPackHelper;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 import javax.annotation.Nullable;
+import net.lax1dude.eaglercraft.v1_8.internal.vfs2.VFile2;
 import net.minecraft.util.ResourceLocation;
 
 public class LocalBendsPack implements IBendsPack {
    private BendsPackMeta metadata;
-   private ResourceLocation thumbnailLocation = ThumbnailProvider.DEFAULT_THUMBNAIL_LOCATION;
+   private ResourceLocation thumbnailLocation = new ResourceLocation("mobends", "textures/gui/default_pack_thumbnail.png");
 
    public LocalBendsPack(String displayName, String author, String description) {
       this.metadata = new BendsPackMeta();
@@ -29,11 +26,6 @@ public class LocalBendsPack implements IBendsPack {
       if (!this.metadata.key.equals(newName)) {
          this.metadata.key = newName;
       }
-   }
-
-   public LocalBendsPack setThumbnailURL(String thumbnailURL) {
-      this.thumbnailLocation = PackManager.INSTANCE.getThumbnailLocation(this.metadata.key, thumbnailURL);
-      return this;
    }
 
    public String getKey() {
@@ -61,9 +53,9 @@ public class LocalBendsPack implements IBendsPack {
       return true;
    }
 
-   public static LocalBendsPack readFromFile(File file) throws IOException {
-      JsonReader fileReader = new JsonReader(new FileReader(file));
-      BendsPackMeta meta = (BendsPackMeta)(new Gson()).fromJson(fileReader, BendsPackMeta.class);
-      return new LocalBendsPack(meta);
+   @Nullable
+   public static LocalBendsPack readFromFile(VFile2 file) {
+      String json = file.getAllChars();
+      return json == null ? null : new LocalBendsPack(BendsPackMeta.read(JsonParser.parseString(json).getAsJsonObject()));
    }
 }

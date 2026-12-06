@@ -11,13 +11,14 @@ import goblinbob.mobends.core.math.vector.Vec3f;
 import goblinbob.mobends.core.util.GlHelper;
 import java.util.ArrayList;
 import java.util.List;
+import net.lax1dude.eaglercraft.v1_8.opengl.EaglercraftGPU;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.model.TextureOffset;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.renderer.GLAllocation;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -161,15 +162,15 @@ public class ModelPart extends ModelRenderer implements IModelPart {
 
    @SideOnly(Side.CLIENT)
    protected void compileDisplayList(float scale) {
-      this.displayList = GLAllocation.generateDisplayLists(1);
-      GlStateManager.glNewList(this.displayList, 4864);
+      this.displayList = GLAllocation.generateDisplayLists();
+      EaglercraftGPU.glNewList(this.displayList, 4864);
       WorldRenderer bufferbuilder = Tessellator.getInstance().getBuffer();
 
       for(ModelBox modelBox : this.cubeList) {
          modelBox.render(bufferbuilder, scale);
       }
 
-      GlStateManager.glEndList();
+      EaglercraftGPU.glEndList();
       this.compiled = true;
    }
 

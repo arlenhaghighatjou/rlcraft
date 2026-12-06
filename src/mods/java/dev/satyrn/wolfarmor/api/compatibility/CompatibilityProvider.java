@@ -16,7 +16,8 @@ import net.lax1dude.eaglercraft.v1_8.log4j.Logger;
 public abstract class CompatibilityProvider extends Provider.ProviderType {
    protected static final Logger logger = LogManager.getLogger("wolfarmor");
 
-   public CompatibilityProvider() {
+   public CompatibilityProvider(@Nonnull String modId) {
+      super(modId);
    }
 
    @SideOnly(Side.CLIENT)

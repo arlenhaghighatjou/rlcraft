@@ -29,7 +29,7 @@ public class SkeletonMutator extends BipedMutator<SkeletonData, EntitySkeleton, 
    }
 
    public void storeVanillaModel(ModelSkeleton model) {
-      this.vanillaModel = (M)(new ModelSkeleton(0.0F, !this.boneLimbs));
+      this.vanillaModel = new ModelSkeleton(0.0F, !this.boneLimbs);
       super.storeVanillaModel(model);
    }
 

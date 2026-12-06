@@ -2,11 +2,10 @@ package goblinbob.mobends.standard.client.renderer.entity.layers;
 
 import goblinbob.mobends.core.util.BenderHelper;
 import goblinbob.mobends.standard.data.PlayerData;
+import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.model.ModelElytra;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
-import net.minecraft.client.renderer.GlStateManager.DestFactor;
-import net.minecraft.client.renderer.GlStateManager.SourceFactor;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.entity.layers.LayerArmorBase;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
@@ -37,7 +36,7 @@ public class LayerCustomElytra implements LayerRenderer<AbstractClientPlayer> {
       if (itemstack.getItem() == Items.ELYTRA) {
          GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
          GlStateManager.enableBlend();
-         GlStateManager.blendFunc(SourceFactor.ONE, DestFactor.ZERO);
+         GlStateManager.blendFunc(RealOpenGLEnums.GL_ONE, RealOpenGLEnums.GL_ZERO);
          if (player.isPlayerInfoSet() && player.getLocationElytra() != null) {
             this.renderPlayer.bindTexture(player.getLocationElytra());
          } else if (player.hasPlayerInfo() && player.getLocationCape() != null && player.isWearing(EnumPlayerModelParts.CAPE)) {

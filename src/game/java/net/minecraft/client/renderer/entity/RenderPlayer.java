@@ -31,7 +31,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class RenderPlayer extends RenderLivingBase<AbstractClientPlayer>
 {
-    private final boolean smallArms;
+    public final boolean smallArms;
     private final boolean zombieModel;
 
     public RenderPlayer(RenderManager renderManager)

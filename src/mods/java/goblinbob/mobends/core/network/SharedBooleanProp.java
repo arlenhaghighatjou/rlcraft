@@ -17,10 +17,10 @@ public class SharedBooleanProp extends SharedProperty<Boolean> {
    }
 
    public void readFromNBT(NBTTagCompound tag) {
-      this.value = (T)tag.getBoolean(this.key);
+      this.value = Boolean.valueOf(tag.getBoolean(this.key));
    }
 
    public void updateWithConfig(Configuration configuration, String category) {
-      this.value = (T)configuration.get(category, this.key, ((Boolean)this.defaultValue).booleanValue(), this.description).getBoolean();
+      this.value = Boolean.valueOf(configuration.get(category, this.key, ((Boolean)this.defaultValue).booleanValue(), this.description).getBoolean());
    }
 }

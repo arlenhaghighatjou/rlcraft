@@ -26,7 +26,7 @@ public class BenderHelper {
       if (entityBender == null) {
          return (D)null;
       } else {
-         Mutator<D, E, ?> mutator = entityBender.getMutator(renderer);
+         Mutator<D, E, ?> mutator = (Mutator)entityBender.getMutator(renderer);
          return (D)(mutator == null ? null : mutator.getData(entity));
       }
    }

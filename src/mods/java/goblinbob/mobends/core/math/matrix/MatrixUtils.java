@@ -1,21 +1,18 @@
 package goblinbob.mobends.core.math.matrix;
 
 import goblinbob.mobends.core.math.vector.Vec4d;
-import java.nio.FloatBuffer;
 
 public class MatrixUtils {
    public MatrixUtils() {
    }
 
-   public static FloatBuffer matToGlMatrix(IMat4x4d matIn, FloatBuffer destBuffer) {
-      destBuffer.clear();
+   public static float[] matToGlMatrix(IMat4x4d matIn, float[] destBuffer) {
       double[] fields = matIn.getFields();
 
-      for(double f : fields) {
-         destBuffer.put((float)f);
+      for(int i = 0; i < 16; ++i) {
+         destBuffer[i] = (float)fields[i];
       }
 
-      destBuffer.rewind();
       return destBuffer;
    }
 
