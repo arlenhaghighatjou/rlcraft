@@ -1,10 +1,7 @@
 package net.mcft.copy.backpacks.client.gui;
 
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.renderer.Tessellator;
-import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
-import net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
+import com.arlenh7.eaglercraft.opengl.DepthClip;
 import java.util.Stack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
@@ -66,46 +63,16 @@ public class GuiContext {
 
    private void setScissor(GuiContext.ScissorRegion region) {
       if (this._clipping) {
-         GlStateManager.depthMask(true);
-         GlStateManager.clear(RealOpenGLEnums.GL_DEPTH_BUFFER_BIT);
-         GlStateManager.disableDepth();
+         DepthClip.end();
          this._clipping = false;
       }
 
       if (region != null) {
          ScaledResolution resolution = new ScaledResolution(Minecraft.getMinecraft());
-         int screenWidth = resolution.getScaledWidth();
-         int screenHeight = resolution.getScaledHeight();
-         int x = region.globalX;
-         int y = region.globalY;
-         GlStateManager.clear(RealOpenGLEnums.GL_DEPTH_BUFFER_BIT);
-         GlStateManager.enableDepth();
-         GlStateManager.depthMask(true);
-         GlStateManager.depthFunc(RealOpenGLEnums.GL_ALWAYS);
-         GlStateManager.colorMask(false, false, false, false);
-         GlStateManager.disableTexture2D();
-         Tessellator tessellator = Tessellator.getInstance();
-         WorldRenderer buffer = tessellator.getBuffer();
-         buffer.begin(RealOpenGLEnums.GL_QUADS, DefaultVertexFormats.POSITION);
-         clipQuad(buffer, 0, 0, screenWidth, y);
-         clipQuad(buffer, 0, y + region.height, screenWidth, screenHeight);
-         clipQuad(buffer, 0, y, x, y + region.height);
-         clipQuad(buffer, x + region.width, y, screenWidth, y + region.height);
-         tessellator.draw();
-         GlStateManager.enableTexture2D();
-         GlStateManager.colorMask(true, true, true, true);
-         GlStateManager.depthFunc(RealOpenGLEnums.GL_LEQUAL);
-         GlStateManager.depthMask(false);
+         DepthClip.begin(region.globalX, region.globalY, region.width, region.height, resolution.getScaledWidth(), resolution.getScaledHeight(), 950.0D, Tessellator.getInstance().getBuffer());
          this._clipping = true;
       }
 
-   }
-
-   private static void clipQuad(WorldRenderer buffer, int left, int top, int right, int bottom) {
-      buffer.pos((double)left, (double)top, 950.0D).endVertex();
-      buffer.pos((double)left, (double)bottom, 950.0D).endVertex();
-      buffer.pos((double)right, (double)bottom, 950.0D).endVertex();
-      buffer.pos((double)right, (double)top, 950.0D).endVertex();
    }
 
    private static class ScissorRegion {
